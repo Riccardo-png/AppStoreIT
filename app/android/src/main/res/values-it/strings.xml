@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">App Store</string>
+    <string name="install_channel_name">Avanzamento download e installazione</string>
+    <string name="install_alert_channel_name">Esito installazioni</string>
+    <string name="install_notification_text">Preparazione del download</string>
+    <string name="notif_phase_queued">In attesa</string>
+    <string name="notif_phase_downloading">Download in corso</string>
+    <string name="notif_phase_installing">Installazione in corso</string>
+    <string name="notif_phase_short_queued">Attesa</string>
+    <string name="notif_phase_short_downloading">Download</string>
+    <string name="notif_phase_short_installing">Installo</string>
+    <string name="notif_multi_progress">%1$d/%2$d completate</string>
+    <string name="notif_awaiting_confirm">In attesa di conferma</string>
+    <string name="notif_tap_to_confirm">Tocca per continuare l’installazione</string>
+    <string name="notif_install_success">Installata</string>
+    <string name="notif_download_complete">Download completato</string>
+    <string name="notif_install_failed">Installazione non riuscita</string>
+    <string name="notif_action_open">Apri</string>
+    <string name="notif_action_cancel">Annulla</string>
+</resources>
