@@ -25,22 +25,19 @@ import top.app.market.resources.Res
 import top.app.market.resources.cancel
 import top.app.market.resources.confirm
 import top.app.market.resources.theme_accent_default
-import top.app.market.ui.component.blur.panelBlur
-import io.github.suqi8.coui.kmp.basic.CardDefaults
-import io.github.suqi8.coui.kmp.basic.ColorSwatchPicker
-import io.github.suqi8.coui.kmp.basic.HsvHueSlider
-import io.github.suqi8.coui.kmp.basic.HsvSaturationSlider
-import io.github.suqi8.coui.kmp.basic.HsvValueSlider
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.blur.MaterialBlurDefaults
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarDefaults
-import io.github.suqi8.coui.kmp.layout.DialogDefaults
-import io.github.suqi8.coui.kmp.overlay.OverlayDialog
-import io.github.suqi8.coui.kmp.squircle.squircleBackground
-import io.github.suqi8.coui.kmp.squircle.squircleBorder
-import io.github.suqi8.coui.kmp.theme.COUITheme
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.app.market.ui.miuix.ColorSwatchPicker
+import top.yukonga.miuix.kmp.basic.HsvHueSlider
+import top.yukonga.miuix.kmp.basic.HsvSaturationSlider
+import top.yukonga.miuix.kmp.basic.HsvValueSlider
+import top.yukonga.miuix.kmp.basic.Text
+import top.app.market.ui.miuix.DialogButtonBar
+import top.app.market.ui.miuix.DialogButtonBarAction
+import top.yukonga.miuix.kmp.layout.DialogDefaults
+import top.app.market.ui.miuix.OverlayDialog
+import top.yukonga.miuix.kmp.squircle.squircleBackground
+import top.yukonga.miuix.kmp.squircle.squircleBorder
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val PRESET_COLOR_HEX = listOf(
     0xFF5B7CFF, 0xFF32ADE6, 0xFF00C8BE, 0xFF34C759, 0xFF7ED321, 0xFFF7B500,
@@ -63,35 +60,30 @@ fun ColorPickerDialog(
     var value by remember(show) { mutableFloatStateOf(initialHsv[2]) }
     val currentColor = hsvToColor(hue, saturation, value)
     val presetRows = remember { PRESET_COLOR_HEX.map(::Color).chunked(6) }
-    val blur = panelBlur(MaterialBlurDefaults::dialog)
 
     OverlayDialog(
         show = show,
         title = title,
-        backgroundModifier = blur?.backgroundModifier ?: Modifier,
-        backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-        materialStroke = blur != null,
         onDismissRequest = onDismissRequest,
         modifier = modifier,
         customContent = {
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
+                    .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         Modifier
                             .size(36.dp)
-                            .squircleBorder(1.dp, COUITheme.colorScheme.outline, CardDefaults.CornerRadius)
+                            .squircleBorder(1.dp, MiuixTheme.colorScheme.outline, CardDefaults.CornerRadius)
                             .squircleBackground(color = currentColor, cornerRadius = CardDefaults.CornerRadius),
                     )
                     Spacer(Modifier.width(12.dp))
                     Text(
                         text = "#%06X".format(currentColor.toArgb() and 0xFFFFFF),
-                        style = COUITheme.textStyles.headlineXS,
-                        color = COUITheme.colorScheme.labelPrimary,
+                        style = MiuixTheme.textStyles.headline2,
+                        color = MiuixTheme.colorScheme.onBackground,
                     )
                 }
                 HsvHueSlider(
@@ -149,11 +141,6 @@ fun ColorPickerDialog(
                     text = stringResource(Res.string.theme_accent_default),
                     onClick = reset,
                 )
-            },
-            neutralColors = if (blur != null) {
-                DialogButtonBarDefaults.materialButtonColors()
-            } else {
-                DialogButtonBarDefaults.buttonColors()
             },
         )
     }

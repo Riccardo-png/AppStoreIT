@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,7 +43,7 @@ import top.app.market.resources.waiting_install_confirmation
 import top.app.market.ui.component.AppActionButton
 import top.app.market.ui.component.AppIcon
 import top.app.market.ui.component.CardSegmentContainer
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.MarketEmptyState
 import top.app.market.ui.component.MarketScaffold
 import top.app.market.ui.component.PageVerticalPadding
@@ -50,11 +51,10 @@ import top.app.market.ui.model.AppActionKind
 import top.app.market.ui.util.appDisplayName
 import top.app.market.viewmodel.DownloadingAppsViewModel
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun DownloadingAppsScreen(
@@ -87,7 +87,7 @@ fun DownloadingAppsScreen(
                     .scrollEndHaptic()
                     .overScrollVertical()
                     .nestedScroll(scrollBehavior.nestedScrollConnection),
-                flingBehavior = rememberCOUIFlingBehavior(),
+                flingBehavior = ScrollableDefaults.flingBehavior(),
                 contentPadding = contentPadding,
             ) {
                 if (entries.isEmpty()) {
@@ -117,7 +117,7 @@ fun DownloadingAppsScreen(
                     }
                 }
             }
-            CouiVerticalScrollBar(
+            MiuixVerticalScrollBar(
                 listState = listState,
                 trackPadding = PaddingValues(
                     top = innerPadding.calculateTopPadding(),
@@ -153,17 +153,17 @@ private fun DownloadingAppRow(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = appDisplayName(state.displayName, state.source),
-                color = COUITheme.colorScheme.labelPrimary,
+                color = MiuixTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = COUITheme.textStyles.headlineXS.copy(fontWeight = FontWeight.Medium),
+                style = MiuixTheme.textStyles.headline2.copy(fontWeight = FontWeight.Medium),
             )
             Text(
                 text = statusText(state),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = COUITheme.textStyles.bodyM,
-                color = COUITheme.colorScheme.labelSecondaryVariant,
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
         }
         AppActionButton(

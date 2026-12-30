@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,7 +38,7 @@ import top.app.market.resources.system_app_tag
 import top.app.market.ui.component.AppCompactButton
 import top.app.market.ui.component.AppIcon
 import top.app.market.ui.component.CardSegmentContainer
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.MarketScaffold
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
@@ -45,12 +46,11 @@ import top.app.market.ui.component.SectionTitle
 import top.app.market.ui.util.appDisplayName
 import top.app.market.viewmodel.IgnoredAppsViewModel
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun IgnoredAppsScreen(
@@ -76,7 +76,7 @@ fun IgnoredAppsScreen(
                     .scrollEndHaptic()
                     .overScrollVertical()
                     .nestedScroll(scrollBehavior.nestedScrollConnection),
-                flingBehavior = rememberCOUIFlingBehavior(),
+                flingBehavior = ScrollableDefaults.flingBehavior(),
                 contentPadding = PaddingValues(
                     start = innerPadding.calculateStartPadding(layoutDirection),
                     end = innerPadding.calculateEndPadding(layoutDirection),
@@ -102,7 +102,7 @@ fun IgnoredAppsScreen(
                     onRestore = { viewModel.removeOnce(it.packageName) },
                 )
             }
-            CouiVerticalScrollBar(
+            MiuixVerticalScrollBar(
                 listState = listState,
                 trackPadding = PaddingValues(
                     top = innerPadding.calculateTopPadding(),
@@ -130,8 +130,8 @@ private fun LazyListScope.ignoredSection(
             Card(modifier = Modifier.fillMaxWidth().padding(horizontal = PageHorizontalPadding)) {
                 Text(
                     text = emptyHint,
-                    color = COUITheme.colorScheme.labelSecondaryVariant,
-                    style = COUITheme.textStyles.bodyM,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                    style = MiuixTheme.textStyles.body2,
                     modifier = Modifier.padding(16.dp),
                 )
             }
@@ -178,7 +178,7 @@ private fun IgnoredAppRow(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 text = appDisplayName(entry.displayName, entry.source),
-                style = COUITheme.textStyles.headlineXS,
+                style = MiuixTheme.textStyles.headline2,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -187,8 +187,8 @@ private fun IgnoredAppRow(
                 if (entry.isSystemApp) systemTag else entry.packageName,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = COUITheme.textStyles.bodyM,
-                color = COUITheme.colorScheme.labelSecondaryVariant,
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
         }
         AppCompactButton(

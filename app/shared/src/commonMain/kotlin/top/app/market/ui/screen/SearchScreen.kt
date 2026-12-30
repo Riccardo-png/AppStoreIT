@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -55,15 +56,13 @@ import top.app.market.resources.search_history
 import top.app.market.resources.update
 import top.app.market.ui.component.AdaptiveTopAppBar
 import top.app.market.ui.component.AppRow
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.LoadingBox
 import top.app.market.ui.component.MarketEmptyState
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
 import top.app.market.ui.component.blur.LocalPageBackdrop
 import top.app.market.ui.component.blur.rememberBlurBackdrop
-import top.app.market.ui.component.blur.rememberMaterialBackdropProvider
-import top.app.market.ui.component.blur.rememberPopupMaterialBlur
 import top.app.market.ui.model.AppActionKind
 import top.app.market.ui.navigation.AppDetailPreloadManager
 import top.app.market.ui.util.installActionText
@@ -75,21 +74,18 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import io.github.suqi8.coui.kmp.basic.COUIScrollBehavior
-import io.github.suqi8.coui.kmp.basic.CancelButton
-import io.github.suqi8.coui.kmp.basic.InputField
-import io.github.suqi8.coui.kmp.basic.Scaffold
-import io.github.suqi8.coui.kmp.basic.ScrollBehavior
-import io.github.suqi8.coui.kmp.basic.SearchBar
-import io.github.suqi8.coui.kmp.basic.SearchHistory
-import io.github.suqi8.coui.kmp.basic.SearchHistoryDefaults
-import io.github.suqi8.coui.kmp.blur.layerBackdrop
-import io.github.suqi8.coui.kmp.effect.LocalMaterialBackdrop
-import io.github.suqi8.coui.kmp.effect.LocalPopupMaterialBlur
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.app.market.ui.miuix.CancelButton
+import top.yukonga.miuix.kmp.basic.InputField
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import top.yukonga.miuix.kmp.basic.SearchBar
+import top.app.market.ui.miuix.SearchHistory
+import top.app.market.ui.miuix.SearchHistoryDefaults
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 import kotlin.math.roundToInt
 
 @Composable
@@ -136,7 +132,7 @@ fun SearchTab(
         if (state.searchEpoch > 0) listState.scrollToItem(0)
     }
 
-    val scrollBehavior = COUIScrollBehavior()
+    val scrollBehavior = MiuixScrollBehavior()
     val isWideScreen = rememberIsWideScreen()
     // 大标题折叠时把搜索框上方 12dp 收到 0；宽屏顶栏不折叠，恒为 0
     val collapsingTopPadding = Modifier.collapsingTopPadding(
@@ -188,22 +184,17 @@ fun SearchTab(
     )
 
     val backdrop = rememberBlurBackdrop()
-    val materialBackdrop = rememberMaterialBackdropProvider(backdrop)
-    val popupBlur = rememberPopupMaterialBlur(backdrop)
     val blurActive = backdrop != null
-    val barColor = if (blurActive) Color.Transparent else COUITheme.colorScheme.backgroundWithCard
+    val barColor = if (blurActive) Color.Transparent else MiuixTheme.colorScheme.surface
 
     Scaffold(
         topBar = {
             CompositionLocalProvider(
-                LocalMaterialBackdrop provides materialBackdrop,
                 LocalPageBackdrop provides backdrop,
-                LocalPopupMaterialBlur provides popupBlur,
             ) {
                 AdaptiveTopAppBar(
                     title = stringResource(Res.string.nav_search),
                     color = barColor,
-                    backdrop = backdrop.takeIf { blurActive },
                     scrollBehavior = scrollBehavior,
                     bottomContent = {
                         SearchBar(
@@ -254,7 +245,6 @@ fun SearchTab(
         )
         CompositionLocalProvider(
             LocalPageBackdrop provides backdrop,
-            LocalPopupMaterialBlur provides popupBlur,
         ) {
             Box(Modifier.fillMaxHeight()) {
                 Crossfade(
@@ -324,7 +314,7 @@ private fun SearchResultsList(
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = contentPadding,
-            flingBehavior = rememberCOUIFlingBehavior(),
+            flingBehavior = ScrollableDefaults.flingBehavior(),
         ) {
             // Compact spinner only for a re-search (results present) — a fresh search uses the centered
             // full-screen one; the gate also prevents a stray spinner mid-Crossfade (loading true, no results).
@@ -356,7 +346,6 @@ private fun SearchResultsList(
                         items = state.history,
                         onItemClick = onSearchHistory,
                         onClear = viewModel::clearHistory,
-                        maxLinesFolded = 2,
                         clearContentDescription = stringResource(Res.string.clear_history),
                         insideMargin = PaddingValues(
                             top = SearchHistoryDefaults.TopPadding,
@@ -397,7 +386,7 @@ private fun SearchResultsList(
                 item(key = "loadmore") { LoadingBox() }
             }
         }
-        CouiVerticalScrollBar(
+        MiuixVerticalScrollBar(
             listState = listState,
             trackPadding = scrollPadding,
         )

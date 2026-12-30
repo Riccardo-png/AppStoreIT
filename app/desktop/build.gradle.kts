@@ -50,13 +50,3 @@ compose.desktop {
         }
     }
 }
-
-configurations.configureEach {
-    resolutionStrategy.dependencySubstitution {
-        substitute(module("io.github.suqi8.coui.kmp:coui-shader"))
-            .using(project(":compat:coui-shader"))
-        substitute(module("io.github.suqi8.coui.kmp:coui-shader-desktop"))
-            .using(project(":compat:coui-shader"))
-    }
-}
-

@@ -14,17 +14,14 @@ import top.app.market.resources.cancel
 import top.app.market.resources.confirm
 import top.app.market.resources.theme_page_scale
 import top.app.market.resources.theme_page_scale_range
-import top.app.market.ui.component.blur.panelBlur
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.basic.TextField
-import io.github.suqi8.coui.kmp.blur.MaterialBlurDefaults
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
-import io.github.suqi8.coui.kmp.layout.DialogDefaults
-import io.github.suqi8.coui.kmp.layout.InputDialogDefaults
-import io.github.suqi8.coui.kmp.overlay.OverlayDialog
-import io.github.suqi8.coui.kmp.theme.COUITheme
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
+import top.app.market.ui.miuix.DialogButtonBar
+import top.app.market.ui.miuix.DialogButtonBarAction
+import top.yukonga.miuix.kmp.layout.DialogDefaults
+import top.app.market.ui.miuix.OverlayDialog
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 fun ScaleDialog(
@@ -33,28 +30,23 @@ fun ScaleDialog(
     scaleProvider: () -> Float,
     onScaleChange: (Float) -> Unit,
 ) {
-    val blur = panelBlur(MaterialBlurDefaults::dialog)
     var text by remember(show) { mutableStateOf((scaleProvider() * 100).toInt().toString()) }
     OverlayDialog(
         show = show,
         title = stringResource(Res.string.theme_page_scale),
         summary = stringResource(Res.string.theme_page_scale_range),
-        backgroundModifier = blur?.backgroundModifier ?: Modifier,
-        backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-        materialStroke = blur != null,
         onDismissRequest = onDismissRequest,
         customContent = {
             TextField(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = InputDialogDefaults.FieldMarginHorizontal),
+                    .fillMaxWidth(),
                 value = text,
                 maxLines = 1,
                 trailingIcon = {
                     Text(
                         text = "%",
                         modifier = Modifier.padding(horizontal = 16.dp),
-                        color = COUITheme.colorScheme.labelTertiary,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantActions,
                     )
                 },
                 onValueChange = { newValue ->

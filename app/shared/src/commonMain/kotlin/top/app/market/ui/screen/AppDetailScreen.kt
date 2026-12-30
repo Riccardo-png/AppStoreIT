@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
@@ -156,13 +157,12 @@ import top.app.market.ui.component.AppButton
 import top.app.market.ui.component.AppIcon
 import top.app.market.ui.component.AppVideoViewer
 import top.app.market.ui.component.CollapsibleMarketScaffold
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.LoadingBox
 import top.app.market.ui.component.MarketEmptyState
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
 import top.app.market.ui.component.RelatedAppsCard
-import top.app.market.ui.component.blur.panelBlur
 import top.app.market.ui.model.AppActionKind
 import top.app.market.ui.model.actionKind
 import top.app.market.ui.util.LocalStripAppNameSubtitle
@@ -184,31 +184,29 @@ import kotlinx.datetime.number
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import io.github.suqi8.coui.kmp.basic.ButtonDefaults
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.CardDefaults
-import io.github.suqi8.coui.kmp.basic.DropdownImpl
-import io.github.suqi8.coui.kmp.basic.Icon
-import io.github.suqi8.coui.kmp.basic.IconButton
-import io.github.suqi8.coui.kmp.basic.ListPopupColumn
-import io.github.suqi8.coui.kmp.basic.PopupPositionProvider
-import io.github.suqi8.coui.kmp.basic.ScrollBehavior
-import io.github.suqi8.coui.kmp.basic.SmallTitle
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.blur.MaterialBlurDefaults
-import io.github.suqi8.coui.kmp.icon.COUIIcons
-import io.github.suqi8.coui.kmp.icon.extended.More
-import io.github.suqi8.coui.kmp.icon.extended.Play
-import io.github.suqi8.coui.kmp.layout.BottomSheetDefaults
-import io.github.suqi8.coui.kmp.overlay.OverlayBottomSheet
-import io.github.suqi8.coui.kmp.overlay.OverlayListPopup
-import io.github.suqi8.coui.kmp.squircle.squircleBackground
-import io.github.suqi8.coui.kmp.squircle.squircleClip
-import io.github.suqi8.coui.kmp.squircle.squircleSurface
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.DropdownImpl
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.ListPopupColumn
+import top.yukonga.miuix.kmp.basic.PopupPositionProvider
+import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import top.yukonga.miuix.kmp.basic.SmallTitle
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.app.market.ui.miuix.More
+import top.app.market.ui.miuix.Play
+import top.yukonga.miuix.kmp.layout.BottomSheetDefaults
+import top.yukonga.miuix.kmp.overlay.OverlayBottomSheet
+import top.yukonga.miuix.kmp.overlay.OverlayListPopup
+import top.yukonga.miuix.kmp.squircle.squircleBackground
+import top.yukonga.miuix.kmp.squircle.squircleClip
+import top.yukonga.miuix.kmp.squircle.squircleSurface
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
@@ -422,7 +420,7 @@ fun AppDetailScreen(
                     targetState = phase,
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(COUITheme.colorScheme.backgroundWithCard)
+                        .background(MiuixTheme.colorScheme.surface)
                         .then(backdropModifier),
                     label = "detail",
                 ) { target ->
@@ -557,7 +555,7 @@ private fun AppDetailContent(
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
             contentPadding = contentPadding,
             verticalArrangement = Arrangement.spacedBy(20.dp),
-            flingBehavior = rememberCOUIFlingBehavior(),
+            flingBehavior = ScrollableDefaults.flingBehavior(),
         ) {
             item(key = "stats") {
                 AppDetailStatsRow(
@@ -637,7 +635,7 @@ private fun AppDetailContent(
                                 InfoLine(
                                     label = privacyLabel,
                                     value = tapToOpenText,
-                                    valueColor = COUITheme.colorScheme.primary,
+                                    valueColor = MiuixTheme.colorScheme.primary,
                                     onValueClick = { uriHandler.openUri(current.privacyUrl) },
                                 )
                             }
@@ -645,7 +643,7 @@ private fun AppDetailContent(
                                 InfoLine(
                                     label = historicalVersionsLabel,
                                     value = historicalVersionsSummary,
-                                    valueColor = COUITheme.colorScheme.primary,
+                                    valueColor = MiuixTheme.colorScheme.primary,
                                     onValueClick = { onOpenHistory(current.app) },
                                 )
                             }
@@ -671,13 +669,13 @@ private fun AppDetailContent(
                                 Column {
                                     Text(
                                         text = formatRating(current.app.ratingScore),
-                                        color = COUITheme.colorScheme.labelPrimary,
-                                        style = COUITheme.textStyles.displayS.copy(lineHeight = 40.sp),
+                                        color = MiuixTheme.colorScheme.onBackground,
+                                        style = MiuixTheme.textStyles.title2.copy(lineHeight = 40.sp),
                                     )
                                     Text(
                                         text = commentsLabel,
-                                        color = COUITheme.colorScheme.labelSecondaryVariant,
-                                        style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
+                                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                                        style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
                                     )
                                 }
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -688,8 +686,8 @@ private fun AppDetailContent(
                                 if (current.comments.size > 2) {
                                     Text(
                                         text = viewMoreText,
-                                        color = COUITheme.colorScheme.primary,
-                                        style = COUITheme.textStyles.bodyXL.copy(lineHeight = 22.sp),
+                                        color = MiuixTheme.colorScheme.primary,
+                                        style = MiuixTheme.textStyles.headline1.copy(lineHeight = 22.sp),
                                         modifier = Modifier.clickable { showCommentsSheet = true },
                                     )
                                 }
@@ -742,7 +740,7 @@ private fun AppDetailContent(
                 }
             }
         }
-        CouiVerticalScrollBar(
+        MiuixVerticalScrollBar(
             listState = listState,
             trackPadding = PaddingValues(
                 top = (contentPadding.calculateTopPadding() - PageVerticalPadding).coerceAtLeast(0.dp),
@@ -751,13 +749,9 @@ private fun AppDetailContent(
         )
     }
 
-    val sheetBlur = panelBlur(MaterialBlurDefaults::bottomSheet)
     OverlayBottomSheet(
         show = showCommentsSheet,
         title = commentsTitle,
-        backgroundModifier = sheetBlur?.backgroundModifier ?: Modifier,
-        backgroundColor = sheetBlur?.backgroundColor ?: BottomSheetDefaults.backgroundColor(),
-        materialStroke = sheetBlur != null,
         onDismissRequest = { showCommentsSheet = false },
         enableNestedScroll = true,
     ) {
@@ -766,7 +760,7 @@ private fun AppDetailContent(
             LazyColumn(
                 state = commentsListState,
                 modifier = Modifier.fillMaxWidth(),
-                flingBehavior = rememberCOUIFlingBehavior(),
+                flingBehavior = ScrollableDefaults.flingBehavior(),
                 contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -774,13 +768,13 @@ private fun AppDetailContent(
                     Column {
                         Text(
                             text = formatRating(current.app.ratingScore),
-                            color = COUITheme.colorScheme.labelPrimary,
-                            style = COUITheme.textStyles.displayS.copy(lineHeight = 40.sp),
+                            color = MiuixTheme.colorScheme.onBackground,
+                            style = MiuixTheme.textStyles.title2.copy(lineHeight = 40.sp),
                         )
                         Text(
                             text = commentsLabel,
-                            color = COUITheme.colorScheme.labelSecondaryVariant,
-                            style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                            style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
                         )
                     }
                 }
@@ -791,7 +785,7 @@ private fun AppDetailContent(
                     CommentContent(comment)
                 }
             }
-            CouiVerticalScrollBar(listState = commentsListState)
+            MiuixVerticalScrollBar(listState = commentsListState)
         }
     }
 
@@ -902,8 +896,8 @@ private fun DetailStat(
         ) {
             Text(
                 text = value,
-                color = COUITheme.colorScheme.labelPrimary,
-                style = COUITheme.textStyles.bodyXL.copy(lineHeight = 20.sp),
+                color = MiuixTheme.colorScheme.onBackground,
+                style = MiuixTheme.textStyles.headline1.copy(lineHeight = 20.sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -911,15 +905,15 @@ private fun DetailStat(
                 Icon(
                     painter = painterResource(Res.drawable.ic_star_fill),
                     contentDescription = null,
-                    tint = COUITheme.colorScheme.labelPrimary,
+                    tint = MiuixTheme.colorScheme.onBackground,
                     modifier = Modifier.size(16.dp)
                 )
             }
         }
         Text(
             text = label,
-            color = COUITheme.colorScheme.labelSecondaryVariant,
-            style = COUITheme.textStyles.bodyM.copy(fontSize = 12.sp, lineHeight = 16.sp),
+            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            style = MiuixTheme.textStyles.body2.copy(fontSize = 12.sp, lineHeight = 16.sp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -932,7 +926,7 @@ private fun DetailStatDivider() {
         modifier = Modifier
             .width(1.dp)
             .height(28.dp)
-            .background(COUITheme.colorScheme.labelPrimary.copy(alpha = 0.12f)),
+            .background(MiuixTheme.colorScheme.onBackground.copy(alpha = 0.12f)),
     )
 }
 
@@ -1000,7 +994,7 @@ private fun PreviewAndIntroductionSection(
                                     .width(PORTRAIT_PREVIEW_WIDTH)
                                     .height(PREVIEW_ITEM_HEIGHT)
                                     .squircleSurface(
-                                        color = COUITheme.colorScheme.cardBackground,
+                                        color = MiuixTheme.colorScheme.surfaceContainer,
                                         cornerRadius = 16.dp,
                                     ),
                             )
@@ -1063,7 +1057,7 @@ private fun PreviewAndIntroductionSection(
                         insideMargin = PaddingValues(16.dp),
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            val lineColor = COUITheme.colorScheme.labelPrimary.copy(alpha = 0.08f)
+                            val lineColor = MiuixTheme.colorScheme.onBackground.copy(alpha = 0.08f)
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1126,7 +1120,7 @@ private fun VideoPreviewCard(
             }
             .graphicsLayer { alpha = if (hidden) 0f else 1f }
             .squircleSurface(
-                color = COUITheme.colorScheme.cardBackground,
+                color = MiuixTheme.colorScheme.surfaceContainer,
                 cornerRadius = 16.dp,
             )
             .clickable(onClick = onClick),
@@ -1150,7 +1144,7 @@ private fun VideoPreviewCard(
         ) {
             Icon(
                 modifier = Modifier.padding(start = 2.dp),
-                imageVector = COUIIcons.Play,
+                imageVector = MiuixIcons.Play,
                 contentDescription = stringResource(Res.string.video_play),
                 tint = Color.White,
             )
@@ -1189,8 +1183,8 @@ private fun PromotionPreview(
             Text(
                 text = promotion.title,
                 modifier = Modifier.padding(horizontal = 4.dp),
-                color = COUITheme.colorScheme.labelPrimary,
-                style = COUITheme.textStyles.bodyXL,
+                color = MiuixTheme.colorScheme.onBackground,
+                style = MiuixTheme.textStyles.headline1,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1199,8 +1193,8 @@ private fun PromotionPreview(
             Text(
                 text = promotion.category,
                 modifier = Modifier.padding(horizontal = 4.dp),
-                color = COUITheme.colorScheme.primary,
-                style = COUITheme.textStyles.bodyM,
+                color = MiuixTheme.colorScheme.primary,
+                style = MiuixTheme.textStyles.body2,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1284,7 +1278,7 @@ private fun PromotionDetails(
                     Text(
                         text = promotion.title,
                         color = Color.White,
-                        style = COUITheme.textStyles.headlineM,
+                        style = MiuixTheme.textStyles.title4,
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -1294,7 +1288,7 @@ private fun PromotionDetails(
                     Text(
                         text = labels.joinToString(" | "),
                         color = Color.White.copy(alpha = 0.8f),
-                        style = COUITheme.textStyles.bodyM,
+                        style = MiuixTheme.textStyles.body2,
                     )
                 }
                 if (promotion.description.isNotBlank()) {
@@ -1306,7 +1300,7 @@ private fun PromotionDetails(
                         Text(
                             text = promotion.description,
                             color = Color.White.copy(alpha = 0.9f),
-                            style = COUITheme.textStyles.bodyL.copy(lineHeight = 22.sp),
+                            style = MiuixTheme.textStyles.body1.copy(lineHeight = 22.sp),
                         )
                     }
                 }
@@ -1351,21 +1345,21 @@ private fun CollapsibleTextCard(
     var expanded by remember(text) { mutableStateOf(false) }
     var hasVisualOverflow by remember(text) { mutableStateOf(false) }
     val showMore = !expanded && hasVisualOverflow
-    val descriptionStyle = COUITheme.textStyles.bodyL.copy(lineHeight = 22.sp)
+    val descriptionStyle = MiuixTheme.textStyles.body1.copy(lineHeight = 22.sp)
     Box(
         modifier = Modifier
             .padding(horizontal = PageHorizontalPadding)
             .fillMaxWidth(),
     ) {
         Card(Modifier.fillMaxWidth(), insideMargin = PaddingValues(16.dp)) {
-            val surface = COUITheme.colorScheme.cardBackground.compositeOver(
-                COUITheme.colorScheme.backgroundWithCard,
+            val surface = MiuixTheme.colorScheme.surfaceContainer.compositeOver(
+                MiuixTheme.colorScheme.surface,
             )
             Box(Modifier.fillMaxWidth()) {
                 Text(
                     text = text,
                     modifier = Modifier.fillMaxWidth(),
-                    color = COUITheme.colorScheme.labelPrimary,
+                    color = MiuixTheme.colorScheme.onBackground,
                     style = descriptionStyle,
                     maxLines = if (expanded) Int.MAX_VALUE else 3,
                     overflow = TextOverflow.Clip,
@@ -1395,7 +1389,7 @@ private fun CollapsibleTextCard(
                         Text(
                             text = stringResource(Res.string.view_more),
                             modifier = Modifier.background(surface),
-                            color = COUITheme.colorScheme.primary,
+                            color = MiuixTheme.colorScheme.primary,
                             style = descriptionStyle,
                             maxLines = 1,
                         )
@@ -1474,15 +1468,15 @@ private fun AppDetailHeading(
                 Text(
                     text = appDisplayName(detail.app.displayName, detail.app.source),
                     modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                    color = COUITheme.colorScheme.labelPrimary,
-                    style = COUITheme.textStyles.displayXS.copy(lineHeight = 30.sp),
+                    color = MiuixTheme.colorScheme.onBackground,
+                    style = MiuixTheme.textStyles.title3.copy(lineHeight = 30.sp),
                     maxLines = 1,
                 )
                 Text(
                     text = detail.app.publisherName.ifBlank { detail.app.packageName },
                     modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                    color = COUITheme.colorScheme.labelTertiary,
-                    style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
+                    color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+                    style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
                     maxLines = 1,
                 )
             }
@@ -1533,15 +1527,15 @@ private fun DetailMoreMenu(
         IconButton(
             onClick = { showMenu = true },
             holdDownState = showMenu,
-            backgroundColor = COUITheme.colorScheme.secondaryVariant,
+            backgroundColor = MiuixTheme.colorScheme.secondaryVariant,
             cornerRadius = ButtonDefaults.CornerRadius,
             minHeight = 32.dp,
             minWidth = 32.dp,
         ) {
             Icon(
-                imageVector = COUIIcons.More,
+                imageVector = MiuixIcons.More,
                 contentDescription = stringResource(Res.string.more_options),
-                tint = COUITheme.colorScheme.labelPrimary,
+                tint = MiuixTheme.colorScheme.onBackground,
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -1724,7 +1718,7 @@ private fun Screenshot(
             .height(PREVIEW_ITEM_HEIGHT)
             .aspectRatio(screenshotAspectRatio(screenshot.orientation))
             .then(modifier)
-            .background(COUITheme.colorScheme.cardBackground),
+            .background(MiuixTheme.colorScheme.surfaceContainer),
     )
 }
 
@@ -1899,8 +1893,8 @@ private fun CommentContent(comment: AppComment) {
         CommentHeader(comment)
         Text(
             text = body,
-            color = COUITheme.colorScheme.labelPrimary,
-            style = COUITheme.textStyles.bodyL.copy(lineHeight = 22.sp),
+            color = MiuixTheme.colorScheme.onBackground,
+            style = MiuixTheme.textStyles.body1.copy(lineHeight = 22.sp),
         )
     }
 }
@@ -1914,8 +1908,8 @@ private fun CommentHeader(comment: AppComment) {
     ) {
         Text(
             text = comment.userName,
-            color = COUITheme.colorScheme.labelSecondaryVariant,
-            style = COUITheme.textStyles.headlineXS.copy(lineHeight = 22.sp),
+            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            style = MiuixTheme.textStyles.headline2.copy(lineHeight = 22.sp),
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1941,7 +1935,7 @@ private fun CommentHeader(comment: AppComment) {
                                 Res.drawable.ic_star
                             ),
                             contentDescription = null,
-                            tint = COUITheme.colorScheme.labelPrimary.copy(0.2f),
+                            tint = MiuixTheme.colorScheme.onBackground.copy(0.2f),
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -1955,7 +1949,7 @@ private fun CommentHeader(comment: AppComment) {
 private fun InfoLine(
     label: String,
     value: String,
-    valueColor: Color = COUITheme.colorScheme.labelPrimary,
+    valueColor: Color = MiuixTheme.colorScheme.onBackground,
     onValueClick: (() -> Unit)? = null,
 ) {
     if (value.isBlank()) return
@@ -1966,8 +1960,8 @@ private fun InfoLine(
     ) {
         Text(
             text = label,
-            color = COUITheme.colorScheme.labelSecondaryVariant,
-            style = COUITheme.textStyles.headlineXS.copy(lineHeight = 22.sp),
+            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            style = MiuixTheme.textStyles.headline2.copy(lineHeight = 22.sp),
             fontWeight = FontWeight.Medium,
             maxLines = 1,
         )
@@ -1991,7 +1985,7 @@ private fun InfoLine(
                 text = value,
                 modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
                 color = valueColor,
-                style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
+                style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
                 textAlign = TextAlign.End,
                 maxLines = 1,
             )

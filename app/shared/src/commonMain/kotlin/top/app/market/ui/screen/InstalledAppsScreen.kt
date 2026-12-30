@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -64,33 +65,29 @@ import top.app.market.resources.update_check_failed
 import top.app.market.ui.component.AppIcon
 import top.app.market.ui.component.AppTextButton
 import top.app.market.ui.component.CardSegmentContainer
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.LoadingBox
 import top.app.market.ui.component.MarketEmptyState
 import top.app.market.ui.component.MarketScaffold
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
 import top.app.market.viewmodel.InstalledAppsViewModel
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.CardListGroup
-import io.github.suqi8.coui.kmp.basic.DropdownImpl
-import io.github.suqi8.coui.kmp.basic.Icon
-import io.github.suqi8.coui.kmp.basic.IconButton
-import io.github.suqi8.coui.kmp.basic.ListPopupColumn
-import io.github.suqi8.coui.kmp.basic.PopupPositionProvider
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.basic.TopAppBarSearchBar
-import io.github.suqi8.coui.kmp.basic.rememberTopAppBarSearchState
-import io.github.suqi8.coui.kmp.basic.topAppBarSearchContent
-import io.github.suqi8.coui.kmp.basic.topAppBarSearchResults
-import io.github.suqi8.coui.kmp.icon.COUIIcons
-import io.github.suqi8.coui.kmp.icon.extended.More
-import io.github.suqi8.coui.kmp.overlay.OverlayListPopup
-import io.github.suqi8.coui.kmp.preference.SwitchPreference
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.Card
+import top.app.market.ui.miuix.CardListGroup
+import top.yukonga.miuix.kmp.basic.DropdownImpl
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.ListPopupColumn
+import top.yukonga.miuix.kmp.basic.PopupPositionProvider
+import top.yukonga.miuix.kmp.basic.Text
+import top.app.market.ui.miuix.TopAppBarSearchBar
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.app.market.ui.miuix.More
+import top.yukonga.miuix.kmp.overlay.OverlayListPopup
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 private enum class InstalledAppsContent { Loading, PermissionRequired, Error, List }
 
@@ -105,7 +102,6 @@ fun InstalledAppsScreen(
     val copiedToast = stringResource(Res.string.package_name_copied)
     var searchExpanded by rememberSaveable { mutableStateOf(false) }
     val searchActive = searchExpanded && !state.appListPermissionRequired
-    val searchState = rememberTopAppBarSearchState(active = searchActive)
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val listState = rememberLazyListState()
@@ -137,7 +133,6 @@ fun InstalledAppsScreen(
     MarketScaffold(
         title = stringResource(Res.string.installed_apps),
         onBack = onBack,
-        searchState = searchState,
         bottomContent = {
             if (!state.appListPermissionRequired) {
                 TopAppBarSearchBar(
@@ -178,7 +173,7 @@ fun InstalledAppsScreen(
             targetState = contentState,
             modifier = Modifier
                 .fillMaxSize()
-                .background(COUITheme.colorScheme.backgroundWithCard)
+                .background(MiuixTheme.colorScheme.surface)
                 .then(backdropModifier),
             label = "installed-apps",
         ) { target ->
@@ -214,11 +209,10 @@ fun InstalledAppsScreen(
                 )
 
                 InstalledAppsContent.List -> Box(modifier = Modifier.fillMaxSize()) {
-                    if (searchState.isContentVisible) {
+                    if (!searchActive) {
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .topAppBarSearchContent(searchState),
                         ) {
                             LazyColumn(
                                 state = listState,
@@ -228,7 +222,7 @@ fun InstalledAppsScreen(
                                     .overScrollVertical()
                                     .nestedScroll(scrollBehavior.nestedScrollConnection),
                                 contentPadding = contentPadding,
-                                flingBehavior = rememberCOUIFlingBehavior(),
+                                flingBehavior = ScrollableDefaults.flingBehavior(),
                             ) {
                                 item(key = "filter") {
                                     Card(
@@ -278,18 +272,17 @@ fun InstalledAppsScreen(
                                     }
                                 }
                             }
-                            CouiVerticalScrollBar(
+                            MiuixVerticalScrollBar(
                                 listState = listState,
                                 trackPadding = scrollPadding,
                             )
                         }
                     }
 
-                    if (searchState.isResultsVisible) {
+                    if (searchActive) {
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .topAppBarSearchResults(searchState),
                         ) {
                             LazyColumn(
                                 state = resultsListState,
@@ -299,7 +292,7 @@ fun InstalledAppsScreen(
                                     .overScrollVertical()
                                     .nestedScroll(scrollBehavior.nestedScrollConnection),
                                 contentPadding = contentPadding,
-                                flingBehavior = rememberCOUIFlingBehavior(),
+                                flingBehavior = ScrollableDefaults.flingBehavior(),
                             ) {
                                 if (state.apps.isEmpty()) {
                                     item(key = "search-empty") {
@@ -330,7 +323,7 @@ fun InstalledAppsScreen(
                                     }
                                 }
                             }
-                            CouiVerticalScrollBar(
+                            MiuixVerticalScrollBar(
                                 listState = resultsListState,
                                 trackPadding = scrollPadding,
                             )
@@ -386,22 +379,22 @@ private fun InstalledAppRow(
         ) {
             Text(
                 text = label,
-                style = COUITheme.textStyles.headlineXS,
+                style = MiuixTheme.textStyles.headline2,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = pkg.packageName,
-                style = COUITheme.textStyles.bodyM,
-                color = COUITheme.colorScheme.labelSecondaryVariant,
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = versionLine,
-                style = COUITheme.textStyles.bodyS,
-                color = COUITheme.colorScheme.labelSecondaryVariant,
+                style = MiuixTheme.textStyles.footnote1,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -414,9 +407,9 @@ private fun InstalledAppRow(
                 minWidth = 36.dp,
             ) {
                 Icon(
-                    imageVector = COUIIcons.More,
+                    imageVector = MiuixIcons.More,
                     contentDescription = stringResource(Res.string.more_options),
-                    tint = COUITheme.colorScheme.labelTertiary,
+                    tint = MiuixTheme.colorScheme.onSurfaceVariantActions,
                     modifier = Modifier.size(20.dp),
                 )
             }

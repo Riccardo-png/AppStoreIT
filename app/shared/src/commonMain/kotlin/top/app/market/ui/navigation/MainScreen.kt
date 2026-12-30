@@ -81,26 +81,25 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import io.github.suqi8.coui.kmp.basic.Badge
-import io.github.suqi8.coui.kmp.basic.BadgeBox
-import io.github.suqi8.coui.kmp.basic.Icon
-import io.github.suqi8.coui.kmp.basic.NavigationBar
-import io.github.suqi8.coui.kmp.basic.NavigationBarItem
-import io.github.suqi8.coui.kmp.basic.NavigationRail
-import io.github.suqi8.coui.kmp.basic.NavigationRailDisplayMode
-import io.github.suqi8.coui.kmp.basic.NavigationRailItem
-import io.github.suqi8.coui.kmp.basic.Scaffold
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.blur.layerBackdrop
-import io.github.suqi8.coui.kmp.blur.rememberLayerBackdrop
-import io.github.suqi8.coui.kmp.icon.COUIIcons
-import io.github.suqi8.coui.kmp.icon.extended.Create
-import io.github.suqi8.coui.kmp.icon.extended.Play
-import io.github.suqi8.coui.kmp.icon.extended.Search
-import io.github.suqi8.coui.kmp.icon.extended.Settings
-import io.github.suqi8.coui.kmp.icon.extended.Store
-import io.github.suqi8.coui.kmp.icon.extended.Update
-import io.github.suqi8.coui.kmp.theme.COUITheme
+import top.yukonga.miuix.kmp.basic.Badge
+import top.app.market.ui.miuix.BadgeBox
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.NavigationBar
+import top.yukonga.miuix.kmp.basic.NavigationBarItem
+import top.yukonga.miuix.kmp.basic.NavigationRail
+import top.yukonga.miuix.kmp.basic.NavigationRailItem
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.app.market.ui.miuix.Create
+import top.app.market.ui.miuix.Play
+import top.app.market.ui.miuix.Search
+import top.app.market.ui.miuix.Settings
+import top.app.market.ui.miuix.Store
+import top.app.market.ui.miuix.Update
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import kotlin.math.abs
 
 // 主页签集合按平台能力裁剪：桌面端（无法扫描已装应用 / 安装）不含「更新」。
@@ -295,11 +294,7 @@ fun MainPage(
             Row(Modifier.fillMaxSize()) {
                 if (preferencesInitialized) {
                     NavigationRail(
-                        mode = if (navRailExpanded) {
-                            NavigationRailDisplayMode.IconAndText
-                        } else {
-                            NavigationRailDisplayMode.IconOnly
-                        },
+                        expanded = navRailExpanded,
                     ) {
                         tabs.forEachIndexed { index, tab ->
                             NavigationRailItem(
@@ -307,7 +302,7 @@ fun MainPage(
                                 onClick = { onTabClick(index, tab) },
                                 icon = tab.icon,
                                 label = stringResource(tab.labelRes),
-                                badge = navigationBadgeCount(tab, updatesState.updates.size),
+                                badge = navigationBadge(navigationBadgeCount(tab, updatesState.updates.size)),
                             )
                         }
                     }
@@ -333,12 +328,9 @@ fun MainPage(
     } else {
         val blurBackdrop = rememberBlurBackdrop()
         val blurActive = blurBackdrop != null
-        val barColor = if (blurActive) Color.Transparent else COUITheme.colorScheme.backgroundWithCard
-        val surfaceColor = COUITheme.colorScheme.backgroundWithCard
-        val glassBackdrop = rememberLayerBackdrop {
-            drawRect(surfaceColor)
-            drawContent()
-        }
+        val barColor = if (blurActive) Color.Transparent else MiuixTheme.colorScheme.surface
+        val surfaceColor = MiuixTheme.colorScheme.surface
+        val glassBackdrop = rememberLayerBackdrop(backgroundColor = surfaceColor)
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             bottomBar = {
@@ -353,7 +345,7 @@ fun MainPage(
                                         onClick = { onTabClick(index, tab) },
                                         icon = tab.icon,
                                         label = stringResource(tab.labelRes),
-                                        badge = navigationBadgeCount(tab, updatesState.updates.size),
+                                        badge = navigationBadge(navigationBadgeCount(tab, updatesState.updates.size)),
                                     )
                                 }
                             }
@@ -387,7 +379,7 @@ fun MainPage(
                                         )
                                     }
                                     if (badgeCount != null) {
-                                        BadgeBox(badge = { Badge(count = badgeCount) }) { icon() }
+                                        BadgeBox(badge = { Badge { Text(badgeCount.toString()) } }) { icon() }
                                     } else {
                                         icon()
                                     }
@@ -437,12 +429,12 @@ private fun HomePage.toTab(): MainTab = when (this) {
 
 private val MainTab.icon
     get() = when (this) {
-        MainTab.Today -> COUIIcons.Create
-        MainTab.Games -> COUIIcons.Play
-        MainTab.Apps -> COUIIcons.Store
-        MainTab.Updates -> COUIIcons.Update
-        MainTab.Search -> COUIIcons.Search
-        MainTab.Settings -> COUIIcons.Settings
+        MainTab.Today -> MiuixIcons.Create
+        MainTab.Games -> MiuixIcons.Play
+        MainTab.Apps -> MiuixIcons.Store
+        MainTab.Updates -> MiuixIcons.Update
+        MainTab.Search -> MiuixIcons.Search
+        MainTab.Settings -> MiuixIcons.Settings
     }
 
 private val MainTab.labelRes
@@ -463,6 +455,10 @@ private fun navigationBadgeCount(
     if (!LocalEnableNavigationBadge.current || tab != MainTab.Updates || updateCount <= 0) return null
     return updateCount
 }
+
+@Composable
+private fun navigationBadge(count: Int?): (@Composable () -> Unit)? =
+    count?.let { value -> { Badge { Text(value.toString()) } } }
 
 @Stable
 class MainPagerState(

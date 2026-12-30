@@ -1,5 +1,6 @@
 package top.app.market.ui.component.effect
 
+import top.app.market.ui.miuix.isDark
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
@@ -13,8 +14,8 @@ import androidx.compose.ui.Modifier
 import top.app.market.ui.util.rememberIsWideScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
-import io.github.suqi8.coui.kmp.blur.isRuntimeShaderSupported
-import io.github.suqi8.coui.kmp.theme.COUITheme
+import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import kotlin.math.floor
 
 @Composable
@@ -35,9 +36,9 @@ fun BgEffectBackground(
     Box(
         modifier = modifier,
     ) {
-        val surface = COUITheme.colorScheme.backgroundWithCard
+        val surface = MiuixTheme.colorScheme.surface
         val deviceType = if (rememberIsWideScreen()) DeviceType.PAD else DeviceType.PHONE
-        val isDarkTheme = COUITheme.colorScheme.isDark
+        val isDarkTheme = MiuixTheme.colorScheme.isDark
         val painter = remember { BgEffectPainter() }
 
         val preset = remember(deviceType, isDarkTheme) {

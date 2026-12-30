@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -64,32 +65,29 @@ import top.app.market.resources.installer_save_to_downloads
 import top.app.market.resources.installer_save_to_downloads_summary
 import top.app.market.resources.installer_section
 import top.app.market.resources.save
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.MarketScaffold
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
-import top.app.market.ui.component.blur.panelBlur
 import top.app.market.viewmodel.InstallerPickerTarget
 import top.app.market.viewmodel.InstallerSettingsViewModel
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.CardListGroup
-import io.github.suqi8.coui.kmp.blur.MaterialBlurDefaults
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
-import io.github.suqi8.coui.kmp.layout.DialogDefaults
-import io.github.suqi8.coui.kmp.layout.ListDialogItem
-import io.github.suqi8.coui.kmp.overlay.OverlayDialog
-import io.github.suqi8.coui.kmp.overlay.OverlayInputDialog
-import io.github.suqi8.coui.kmp.overlay.OverlaySingleChoiceDialog
-import io.github.suqi8.coui.kmp.preference.ArrowPreference
-import io.github.suqi8.coui.kmp.preference.OverlayDropdownPreference
-import io.github.suqi8.coui.kmp.preference.RadioButtonLocation
-import io.github.suqi8.coui.kmp.preference.RadioButtonPreference
-import io.github.suqi8.coui.kmp.preference.SwitchPreference
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.Card
+import top.app.market.ui.miuix.CardListGroup
+import top.app.market.ui.miuix.DialogButtonBar
+import top.app.market.ui.miuix.DialogButtonBarAction
+import top.yukonga.miuix.kmp.layout.DialogDefaults
+import top.app.market.ui.miuix.ListDialogItem
+import top.app.market.ui.miuix.OverlayDialog
+import top.app.market.ui.miuix.OverlayInputDialog
+import top.app.market.ui.miuix.OverlaySingleChoiceDialog
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.yukonga.miuix.kmp.preference.OverlayDropdownPreference
+import top.yukonga.miuix.kmp.preference.RadioButtonLocation
+import top.yukonga.miuix.kmp.preference.RadioButtonPreference
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun InstallerSettingsScreen(
@@ -119,7 +117,7 @@ fun InstallerSettingsScreen(
                     .scrollEndHaptic()
                     .overScrollVertical()
                     .nestedScroll(scrollBehavior.nestedScrollConnection),
-                flingBehavior = rememberCOUIFlingBehavior(),
+                flingBehavior = ScrollableDefaults.flingBehavior(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 contentPadding = contentPadding,
             ) {
@@ -335,7 +333,7 @@ fun InstallerSettingsScreen(
                     }
                 }
             }
-            CouiVerticalScrollBar(
+            MiuixVerticalScrollBar(
                 listState = listState,
                 trackPadding = PaddingValues(
                     top = innerPadding.calculateTopPadding(),
@@ -344,7 +342,6 @@ fun InstallerSettingsScreen(
             )
         }
 
-        val blur = panelBlur(MaterialBlurDefaults::dialog)
         val isPickingFallback = state.installerPickerTarget == InstallerPickerTarget.FALLBACK
         val pickerTitle = stringResource(
             if (isPickingFallback) Res.string.installer_fallback_third_party_pick_title else Res.string.installer_pick,
@@ -370,9 +367,6 @@ fun InstallerSettingsScreen(
                 onSelectedIndexChange = { index ->
                     state.installerCandidates.getOrNull(index)?.let(viewModel::selectThirdPartyInstaller)
                 },
-                backgroundModifier = blur?.backgroundModifier ?: Modifier,
-                backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-                materialStroke = blur != null,
                 title = pickerTitle,
                 negative = DialogButtonBarAction(
                     text = stringResource(Res.string.cancel),
@@ -385,9 +379,6 @@ fun InstallerSettingsScreen(
                 show = state.showInstallerPicker,
                 title = pickerTitle,
                 summary = stringResource(Res.string.installer_none),
-                backgroundModifier = blur?.backgroundModifier ?: Modifier,
-                backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-                materialStroke = blur != null,
                 onDismissRequest = viewModel::dismissThirdPartyInstallerPicker,
             ) {
                 DialogButtonBar(
@@ -408,9 +399,6 @@ fun InstallerSettingsScreen(
             show = state.showCustomAttributionDialog,
             value = customInput,
             onValueChange = { customInput = it },
-            backgroundModifier = blur?.backgroundModifier ?: Modifier,
-            backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-            materialStroke = blur != null,
             title = stringResource(Res.string.installer_attribution_custom_title),
             label = stringResource(Res.string.installer_attribution_custom_title),
             negative = DialogButtonBarAction(

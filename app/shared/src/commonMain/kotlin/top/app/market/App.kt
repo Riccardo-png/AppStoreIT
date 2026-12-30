@@ -57,16 +57,16 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.theme.ColorSchemeMode
-import io.github.suqi8.coui.kmp.theme.LocalContentColor
-import io.github.suqi8.coui.kmp.theme.ThemeController
-import io.github.suqi8.coui.kmp.theme.ThemeColorSpec as COUIColorSpec
-import io.github.suqi8.coui.kmp.theme.ThemePaletteStyle as COUIPaletteStyle
-import io.github.suqi8.coui.kmp.window.WindowDialog
+import top.yukonga.miuix.kmp.basic.Text
+import top.app.market.ui.miuix.DialogButtonBar
+import top.app.market.ui.miuix.DialogButtonBarAction
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.ColorSchemeMode
+import top.yukonga.miuix.kmp.theme.LocalContentColor
+import top.yukonga.miuix.kmp.theme.ThemeController
+import top.yukonga.miuix.kmp.theme.ThemeColorSpec as MiuixColorSpec
+import top.yukonga.miuix.kmp.theme.ThemePaletteStyle as MiuixPaletteStyle
+import top.app.market.ui.miuix.WindowDialog
 
 @Composable
 fun App(
@@ -134,19 +134,19 @@ fun App(
             ThemeColorMode.DARK -> ColorSchemeMode.MonetDark
         }
         val paletteStyle = when (themePaletteStyle) {
-            ThemePaletteStyle.TONAL_SPOT -> COUIPaletteStyle.TonalSpot
-            ThemePaletteStyle.NEUTRAL -> COUIPaletteStyle.Neutral
-            ThemePaletteStyle.VIBRANT -> COUIPaletteStyle.Vibrant
-            ThemePaletteStyle.EXPRESSIVE -> COUIPaletteStyle.Expressive
-            ThemePaletteStyle.RAINBOW -> COUIPaletteStyle.Rainbow
-            ThemePaletteStyle.FRUIT_SALAD -> COUIPaletteStyle.FruitSalad
-            ThemePaletteStyle.MONOCHROME -> COUIPaletteStyle.Monochrome
-            ThemePaletteStyle.FIDELITY -> COUIPaletteStyle.Fidelity
-            ThemePaletteStyle.CONTENT -> COUIPaletteStyle.Content
+            ThemePaletteStyle.TONAL_SPOT -> MiuixPaletteStyle.TonalSpot
+            ThemePaletteStyle.NEUTRAL -> MiuixPaletteStyle.Neutral
+            ThemePaletteStyle.VIBRANT -> MiuixPaletteStyle.Vibrant
+            ThemePaletteStyle.EXPRESSIVE -> MiuixPaletteStyle.Expressive
+            ThemePaletteStyle.RAINBOW -> MiuixPaletteStyle.Rainbow
+            ThemePaletteStyle.FRUIT_SALAD -> MiuixPaletteStyle.FruitSalad
+            ThemePaletteStyle.MONOCHROME -> MiuixPaletteStyle.Monochrome
+            ThemePaletteStyle.FIDELITY -> MiuixPaletteStyle.Fidelity
+            ThemePaletteStyle.CONTENT -> MiuixPaletteStyle.Content
         }
         val colorSpec = when (themeColorSpec) {
-            ThemeColorSpec.SPEC_2021 -> COUIColorSpec.Spec2021
-            ThemeColorSpec.SPEC_2025 -> COUIColorSpec.Spec2025
+            ThemeColorSpec.SPEC_2021 -> MiuixColorSpec.Spec2021
+            ThemeColorSpec.SPEC_2025 -> MiuixColorSpec.Spec2025
         }
         return@remember when (themeColorSource) {
             ThemeColorSource.DEFAULT -> ThemeController(
@@ -173,25 +173,21 @@ fun App(
         }
         val baseColors = controller.currentColors()
         val themeColors = if (amoledDark && themeIsDark) {
-            // 只將底層與頂/底欄背景設為純黑，保留 COUI 原生浮層與半透明卡片層次
+            // 只將頁面與頂/底欄背景設為純黑，保留 miuix 原生卡片與浮層層次
             baseColors.copy(
                 background = Color.Black,
-                backgroundWithCard = Color.Black,
-                backgroundElevated = Color.Black,
-                backgroundElevatedWithCard = Color.Black,
-                bar = Color.Black,
-                bottomBar = Color.Black,
+                surface = Color.Black,
             )
         } else {
             baseColors
         }
-        COUITheme(colors = themeColors) {
+        MiuixTheme(colors = themeColors) {
             val systemDensity = LocalDensity.current
             val scaledDensity = remember(systemDensity, pageScale) {
                 Density(systemDensity.density * pageScale, systemDensity.fontScale)
             }
             CompositionLocalProvider(
-                LocalContentColor provides COUITheme.colorScheme.labelPrimary,
+                LocalContentColor provides MiuixTheme.colorScheme.onBackground,
                 LocalStripAppNameSubtitle provides stripAppNameSubtitle,
                 LocalDensity provides scaledDensity,
                 LocalEnableBlur provides enableBlur,
@@ -249,13 +245,12 @@ private fun InstallFailureDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 320.dp)
-                    .padding(horizontal = 24.dp)
                     .verticalScroll(rememberScrollState()),
             ) {
                 Text(
                     text = message,
-                    color = COUITheme.colorScheme.labelPrimary,
-                    style = COUITheme.textStyles.bodyM,
+                    color = MiuixTheme.colorScheme.onBackground,
+                    style = MiuixTheme.textStyles.body2,
                 )
             }
         },

@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,7 +59,7 @@ import top.app.market.resources.ranking_sell
 import top.app.market.resources.retry
 import top.app.market.resources.update
 import top.app.market.ui.component.AppRow
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.LoadingBox
 import top.app.market.ui.component.MainTabScaffold
 import top.app.market.ui.component.MarketEmptyState
@@ -75,12 +76,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import io.github.suqi8.coui.kmp.basic.Chip
-import io.github.suqi8.coui.kmp.basic.PullToRefresh
-import io.github.suqi8.coui.kmp.basic.rememberPullToRefreshState
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.app.market.ui.miuix.Chip
+import top.yukonga.miuix.kmp.basic.PullToRefresh
+import top.yukonga.miuix.kmp.basic.rememberPullToRefreshState
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun CategoryTab(
@@ -181,7 +181,7 @@ fun CategoryTab(
                                 .nestedScroll(scrollBehavior.nestedScrollConnection),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                             contentPadding = contentPadding,
-                            flingBehavior = rememberCOUIFlingBehavior(),
+                            flingBehavior = ScrollableDefaults.flingBehavior(),
                         ) {
                             // 子分类取自小米分类体系；华为只有单一应用榜
                             if (hasAppSubCategories) {
@@ -275,7 +275,7 @@ fun CategoryTab(
                                 item(key = "loadmore") { LoadingBox() }
                             }
                         }
-                        CouiVerticalScrollBar(
+                        MiuixVerticalScrollBar(
                             listState = listState,
                             trackPadding = PaddingValues(top = topPadding, bottom = bottomPadding),
                         )

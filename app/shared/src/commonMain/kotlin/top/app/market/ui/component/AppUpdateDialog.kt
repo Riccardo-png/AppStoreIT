@@ -1,5 +1,6 @@
 package top.app.market.ui.component
 
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -22,12 +23,11 @@ import top.app.market.resources.update_dialog_title
 import top.app.market.resources.update_download_mirror
 import top.app.market.resources.update_download_official
 import top.app.market.resources.update_later
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarDefaults
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.window.WindowDialog
+import top.yukonga.miuix.kmp.basic.Text
+import top.app.market.ui.miuix.DialogButtonBar
+import top.app.market.ui.miuix.DialogButtonBarAction
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.app.market.ui.miuix.WindowDialog
 
 @Composable
 fun AppUpdateDialog(
@@ -50,13 +50,12 @@ fun AppUpdateDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 280.dp)
-                    .padding(horizontal = 24.dp)
                     .verticalScroll(rememberScrollState()),
             ) {
                 Text(
                     text = displayInfo.releaseNotes.ifBlank { stringResource(Res.string.update_default_release_notes) },
-                    color = COUITheme.colorScheme.labelPrimary,
-                    style = COUITheme.textStyles.bodyM,
+                    color = MiuixTheme.colorScheme.onBackground,
+                    style = MiuixTheme.textStyles.body2,
                 )
             }
         },
@@ -81,7 +80,7 @@ fun AppUpdateDialog(
                     onDismiss()
                 },
             ),
-            neutralColors = DialogButtonBarDefaults.buttonColors(),
+            neutralColors = ButtonDefaults.textButtonColors(),
         )
     }
 }

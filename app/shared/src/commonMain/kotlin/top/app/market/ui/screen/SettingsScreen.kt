@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -180,7 +181,7 @@ import top.app.market.resources.update_source_summary
 import top.app.market.resources.xiaomi_island_optimization
 import top.app.market.resources.xiaomi_island_optimization_summary
 import top.app.market.ui.component.CardSegmentContainer
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.MainTabScaffold
 import top.app.market.ui.component.MarketEmptyState
 import top.app.market.ui.component.PageHorizontalPadding
@@ -191,20 +192,16 @@ import top.app.market.viewmodel.InstallerSettingsUiState
 import top.app.market.viewmodel.UpdatesUiState
 import top.app.market.viewmodel.UpdatesViewModel
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.CardListGroup
-import io.github.suqi8.coui.kmp.basic.TopAppBarSearchBar
-import io.github.suqi8.coui.kmp.basic.rememberTopAppBarSearchState
-import io.github.suqi8.coui.kmp.basic.topAppBarSearchContent
-import io.github.suqi8.coui.kmp.basic.topAppBarSearchResults
-import io.github.suqi8.coui.kmp.preference.OverlayDropdownPreference
-import io.github.suqi8.coui.kmp.preference.ArrowPreference
-import io.github.suqi8.coui.kmp.preference.PreferenceCategory
-import io.github.suqi8.coui.kmp.preference.PreferenceCategoryDefaults
-import io.github.suqi8.coui.kmp.preference.SwitchPreference
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.Card
+import top.app.market.ui.miuix.CardListGroup
+import top.app.market.ui.miuix.TopAppBarSearchBar
+import top.yukonga.miuix.kmp.preference.OverlayDropdownPreference
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.app.market.ui.miuix.PreferenceCategory
+import top.app.market.ui.miuix.PreferenceCategoryDefaults
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun SettingsTab(
@@ -254,7 +251,6 @@ fun SettingsTab(
     val themeSeedColor by themePreferences.seedColor.collectAsStateWithLifecycle()
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var searchExpanded by rememberSaveable { mutableStateOf(false) }
-    val searchState = rememberTopAppBarSearchState(active = searchExpanded)
     val focusManager = LocalFocusManager.current
     val dismissSearch: () -> Unit = {
         searchExpanded = false
@@ -327,7 +323,6 @@ fun SettingsTab(
 
     MainTabScaffold(
         title = stringResource(Res.string.nav_settings),
-        searchState = searchState,
         settingsHomeStyle = true,
         bottomContent = {
             TopAppBarSearchBar(
@@ -345,11 +340,10 @@ fun SettingsTab(
     ) { topPadding, backdropModifier, scrollBehavior ->
         val scrollPadding = PaddingValues(top = topPadding, bottom = bottomPadding)
         Box(modifier = Modifier.fillMaxSize().then(backdropModifier)) {
-            if (searchState.isContentVisible) {
+            if (!searchExpanded) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .topAppBarSearchContent(searchState),
                 ) {
                     LazyColumn(
                         state = pageListState,
@@ -362,7 +356,7 @@ fun SettingsTab(
                             top = topPadding + PageVerticalPadding,
                             bottom = bottomPadding + PageVerticalPadding,
                         ),
-                        flingBehavior = rememberCOUIFlingBehavior(),
+                        flingBehavior = ScrollableDefaults.flingBehavior(),
                     ) {
                         item(key = "sources-card") {
                             val sourceOptions = AppSource.entries
@@ -743,14 +737,14 @@ fun SettingsTab(
                             }
                         }
                     }
-                    CouiVerticalScrollBar(
+                    MiuixVerticalScrollBar(
                         listState = pageListState,
                         trackPadding = scrollPadding,
                     )
                 }
             }
 
-            if (searchState.isResultsVisible) {
+            if (searchExpanded) {
                 val query = searchQuery.trim()
                 val results = if (query.isBlank()) {
                     emptyList()
@@ -763,7 +757,6 @@ fun SettingsTab(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .topAppBarSearchResults(searchState),
                 ) {
                     LazyColumn(
                         state = resultsListState,
@@ -776,7 +769,7 @@ fun SettingsTab(
                             top = topPadding + PageVerticalPadding,
                             bottom = bottomPadding + PageVerticalPadding,
                         ),
-                        flingBehavior = rememberCOUIFlingBehavior(),
+                        flingBehavior = ScrollableDefaults.flingBehavior(),
                     ) {
                         when {
                             query.isBlank() -> {
@@ -807,7 +800,7 @@ fun SettingsTab(
                             }
                         }
                     }
-                    CouiVerticalScrollBar(
+                    MiuixVerticalScrollBar(
                         listState = resultsListState,
                         trackPadding = scrollPadding,
                     )

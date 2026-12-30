@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,36 +52,33 @@ import top.app.market.resources.save
 import top.app.market.resources.saved
 import top.app.market.ui.component.AppButton
 import top.app.market.ui.component.AppTextButton
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.LoadingBox
 import top.app.market.ui.component.MarketScaffold
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
-import top.app.market.ui.component.blur.panelBlur
 import top.app.market.ui.component.deferredTopPadding
 import top.app.market.ui.util.appSourceLabel
 import top.app.market.viewmodel.DeviceProfileViewModel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import io.github.suqi8.coui.kmp.basic.ButtonDefaults
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.CardListGroup
-import io.github.suqi8.coui.kmp.basic.ScrollBehavior
-import io.github.suqi8.coui.kmp.basic.TabRow
-import io.github.suqi8.coui.kmp.basic.TabRowDefaults
-import io.github.suqi8.coui.kmp.basic.TextField
-import io.github.suqi8.coui.kmp.blur.MaterialBlurDefaults
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
-import io.github.suqi8.coui.kmp.layout.DialogDefaults
-import io.github.suqi8.coui.kmp.overlay.OverlayDialog
-import io.github.suqi8.coui.kmp.overlay.OverlayInputDialog
-import io.github.suqi8.coui.kmp.preference.OverlayDropdownPreference
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.Card
+import top.app.market.ui.miuix.CardListGroup
+import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import top.yukonga.miuix.kmp.basic.TabRow
+import top.yukonga.miuix.kmp.basic.TabRowDefaults
+import top.yukonga.miuix.kmp.basic.TextField
+import top.app.market.ui.miuix.DialogButtonBar
+import top.app.market.ui.miuix.DialogButtonBarAction
+import top.yukonga.miuix.kmp.layout.DialogDefaults
+import top.app.market.ui.miuix.OverlayDialog
+import top.app.market.ui.miuix.OverlayInputDialog
+import top.yukonga.miuix.kmp.preference.OverlayDropdownPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 private val TabRowBottomPadding = 6.dp
 
@@ -269,7 +267,7 @@ private fun DeviceProfileSourcePage(
                 .scrollEndHaptic()
                 .overScrollVertical()
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
-            flingBehavior = rememberCOUIFlingBehavior(),
+            flingBehavior = ScrollableDefaults.flingBehavior(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = contentPadding,
         ) {
@@ -361,7 +359,7 @@ private fun DeviceProfileSourcePage(
                         AppTextButton(
                             text = stringResource(Res.string.delete),
                             colors = ButtonDefaults.textButtonColors(
-                                textColor = COUITheme.colorScheme.error,
+                                textColor = MiuixTheme.colorScheme.error,
                             ),
                             onClick = onRequestDeleteTemplate,
                             modifier = Modifier.fillMaxWidth(),
@@ -370,7 +368,7 @@ private fun DeviceProfileSourcePage(
                 }
             }
         }
-        CouiVerticalScrollBar(
+        MiuixVerticalScrollBar(
             listState = listState,
             trackPadding = PaddingValues(
                 top = (innerPadding.calculateTopPadding() - TabRowBottomPadding).coerceAtLeast(0.dp),
@@ -396,15 +394,11 @@ private fun SaveTemplateDialog(
     onDismiss: () -> Unit,
     onSave: (String) -> Unit,
 ) {
-    val blur = panelBlur(MaterialBlurDefaults::dialog)
     var name by remember(show, defaultName) { mutableStateOf(defaultName) }
     OverlayInputDialog(
         show = show,
         value = name,
         onValueChange = { name = it },
-        backgroundModifier = blur?.backgroundModifier ?: Modifier,
-        backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-        materialStroke = blur != null,
         title = stringResource(Res.string.profile_save_template),
         label = stringResource(Res.string.profile_template_name),
         negative = DialogButtonBarAction(
@@ -428,14 +422,10 @@ private fun DeleteTemplateDialog(
     onDismiss: () -> Unit,
     onDelete: (String) -> Unit,
 ) {
-    val blur = panelBlur(MaterialBlurDefaults::dialog)
     OverlayDialog(
         show = show,
         title = stringResource(Res.string.delete),
         summary = stringResource(Res.string.profile_delete_template_confirm, templateName),
-        backgroundModifier = blur?.backgroundModifier ?: Modifier,
-        backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-        materialStroke = blur != null,
         onDismissRequest = onDismiss,
     ) {
         DialogButtonBar(

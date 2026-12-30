@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -88,7 +89,7 @@ import top.app.market.resources.theme_tab_apps_summary
 import top.app.market.resources.theme_tab_updates_summary
 import top.app.market.resources.theme_tab_search_summary
 import top.app.market.ui.component.ColorPickerDialog
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.MarketScaffold
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
@@ -100,20 +101,19 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.rememberLazyListState
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.CardListGroup
-import io.github.suqi8.coui.kmp.basic.Slider
-import io.github.suqi8.coui.kmp.basic.SliderDefaults
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.preference.ArrowPreference
-import io.github.suqi8.coui.kmp.preference.OverlayDropdownPreference
-import io.github.suqi8.coui.kmp.preference.PreferenceCategory
-import io.github.suqi8.coui.kmp.preference.PreferenceCategoryDefaults
-import io.github.suqi8.coui.kmp.preference.SwitchPreference
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.Card
+import top.app.market.ui.miuix.CardListGroup
+import top.yukonga.miuix.kmp.basic.Slider
+import top.yukonga.miuix.kmp.basic.SliderDefaults
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.yukonga.miuix.kmp.preference.OverlayDropdownPreference
+import top.app.market.ui.miuix.PreferenceCategory
+import top.app.market.ui.miuix.PreferenceCategoryDefaults
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 private const val DEFAULT_SEED_COLOR = 0xFF5B7CFFL
 
@@ -214,7 +214,7 @@ private fun ThemeSettingsContent(
                     .scrollEndHaptic()
                     .overScrollVertical()
                     .nestedScroll(scrollBehavior.nestedScrollConnection),
-                flingBehavior = rememberCOUIFlingBehavior(),
+                flingBehavior = ScrollableDefaults.flingBehavior(),
                 contentPadding = contentPadding,
             ) {
                 item(key = "section-appearance") {
@@ -296,7 +296,7 @@ private fun ThemeSettingsContent(
                                             Text(
                                                 text = seedColor?.let { "#%06X".format((it and 0xFFFFFF).toInt()) }
                                                     ?: stringResource(Res.string.theme_accent_default),
-                                                color = COUITheme.colorScheme.labelTertiary,
+                                                color = MiuixTheme.colorScheme.onSurfaceVariantActions,
                                             )
                                         },
                                         onClick = { showColorPicker = true },
@@ -395,7 +395,7 @@ private fun ThemeSettingsContent(
                                     endActions = {
                                         Text(
                                             text = "${(sliderValue * 100).toInt()}%",
-                                            color = COUITheme.colorScheme.labelTertiary,
+                                            color = MiuixTheme.colorScheme.onSurfaceVariantActions,
                                         )
                                     },
                                     onClick = { showScaleDialog = !showScaleDialog },
@@ -418,7 +418,7 @@ private fun ThemeSettingsContent(
                     }
                 }
             }
-            CouiVerticalScrollBar(
+            MiuixVerticalScrollBar(
                 listState = listState,
                 trackPadding = PaddingValues(
                     top = innerPadding.calculateTopPadding(),
@@ -488,9 +488,9 @@ private fun PaletteDots(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         listOf(
-            COUITheme.colorScheme.primary,
-            COUITheme.colorScheme.secondary,
-            COUITheme.colorScheme.containerTheme,
+            MiuixTheme.colorScheme.primary,
+            MiuixTheme.colorScheme.secondary,
+            MiuixTheme.colorScheme.primaryContainer,
         ).forEach { color ->
             Box(
                 Modifier

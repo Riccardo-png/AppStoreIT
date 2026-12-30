@@ -6,13 +6,13 @@ Versione con interfaccia in italiano di [AppMarket](https://github.com/HSSkyBoy/
 
 # AppMarket
 
-基于 **Kotlin Multiplatform** 的现代化跨平台应用商店，支持 **Android** 与 **Desktop (JVM)**。采用 **COUI（ColorOS 17 设计风格）**，结合实时材质模糊与流畅物理动效，聚合多家主流应用源。
+基于 **Kotlin Multiplatform** 的现代化跨平台应用商店，支持 **Android** 与 **Desktop (JVM)**。采用 **miuix（HyperOS 设计风格）**，结合实时材质模糊与流畅物理动效，聚合多家主流应用源。
 
 > 本项目基于原项目二次开发，原版链接：[YXBwbWFya2V0/AppMarket](https://github.com/YXBwbWFya2V0/AppMarket)
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-blue.svg?logo=kotlin)](https://kotlinlang.org)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.12.0-blue?logo=jetpackcompose)](https://github.com/JetBrains/compose-multiplatform)
-[![COUI](https://img.shields.io/badge/UI-COUI%202.1.0-0A59F7.svg)](https://github.com/suqi8/coui)
+[![miuix](https://img.shields.io/badge/UI-miuix%200.9.5--rc07-0A59F7.svg)](https://github.com/compose-miuix-ui/miuix)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Desktop-green.svg)](https://github.com/HSSkyBoy/AppMarket)
 [![Android Min SDK](<https://img.shields.io/badge/Android-9.0%2B%20(API%2028%2B)-brightgreen.svg?logo=android>)](https://android.com)
 [![JDK](https://img.shields.io/badge/JDK-21--25-orange.svg?logo=openjdk)](https://openjdk.org)
@@ -54,7 +54,7 @@ Versione con interfaccia in italiano di [AppMarket](https://github.com/HSSkyBoy/
 
 - **多源聚合与自由定制**：聚合 13 个应用源（含酷安 CoolApk），支持独立为「搜索来源」、「更新来源」、「今日来源」以及「分区来源」指定不同的商店源，各取所长。
 - **游戏 / 应用分区浏览**：支持小米官方细分类、TapTap 榜单（热门 / 新品 / 热卖）、华为应用榜与游戏榜、OPPO 服务端动态分类、酷安应用/游戏榜，支持下拉刷新。
-- **COUI 17 视觉体系与主题自定义**：全面采用 COUI 2.1.0（ColorOS 17 设计语言）组件规范，支持实时材质模糊、莫奈取色（自定义主色 / 调色盘风格 / Material 3 2021·2025 规格）、深浅色模式、AMOLED 纯黑、全局页面缩放、桌面端垂直滚动条与设置页顶栏搜索。
+- **miuix 视觉体系与主题自定义**：全面采用 miuix 0.9.5-rc07（HyperOS 设计语言）组件规范，支持实时材质模糊、莫奈取色（自定义主色 / 调色盘风格 / Material 3 2021·2025 规格）、深浅色模式、AMOLED 纯黑、全局页面缩放、桌面端垂直滚动条与设置页顶栏搜索。
 - **纯客户端增量更新**：内置多套差分算法还原引擎，可用时下载补丁包并于本地合成为完整 APK，节省 70%~90% 流量。
 - **全场景安装器支持**：支持系统标准 PackageInstaller、Shizuku 免 Root 静默安装、Root 极速静默安装及第三方安装器交接；内置 **Shizuku / Root 权限不可用时自动回退**（临时切换系统安装器或指定第三方安装器且不覆盖主设置）与**安装器来源归因伪装**。
 - **已安装应用管理**：支持在本地已安装应用列表中按应用名 / 包名搜索、切换显示系统应用，直达对应来源详情页或一键启动、复制包名与卸载。
@@ -296,7 +296,7 @@ AppMarket 能解析各家应用商店的应用详情链接，并在应用内打�
 ## 开源引用
 
 - [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) - JetBrains 推出的声明式跨平台 UI 框架
-- [COUI](https://github.com/suqi8/coui) - 遵循 ColorOS 17 设计风格的 Compose Multiplatform UI 库
+- [miuix](https://github.com/compose-miuix-ui/miuix) - 遵循 HyperOS 设计风格的 Compose Multiplatform UI 库
 - [Ktor](https://github.com/ktorio/ktor) - 现代化异步多平台 HTTP 客户端
 - [Koin](https://github.com/InsertKoinIO/koin) - 轻量级依赖注入框架
 - [Coil](https://github.com/coil-kt/coil) - Kotlin Multiplatform 异步图片加载库

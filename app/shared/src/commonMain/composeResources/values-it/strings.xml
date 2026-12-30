@@ -116,7 +116,7 @@
     <string name="theme_dark_mode_light">Chiaro</string>
     <string name="theme_dark_mode_dark">Scuro</string>
     <string name="theme_color_source_default">Colori predefiniti</string>
-    <string name="theme_color_source_default_summary">Usa la tavolozza COUI integrata</string>
+    <string name="theme_color_source_default_summary">Usa la tavolozza Miuix integrata</string>
     <string name="theme_color_source_monet">Colore dinamico (Monet)</string>
     <string name="theme_color_source_monet_summary">Segui i colori dello sfondo di sistema</string>
     <string name="theme_color_source_custom">Colore personalizzato</string>

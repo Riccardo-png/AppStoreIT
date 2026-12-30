@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,7 +42,7 @@ import top.app.market.resources.manual_update_version_code
 import top.app.market.resources.update
 import top.app.market.ui.component.AppActionButton
 import top.app.market.ui.component.AppIcon
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.MarketScaffold
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
@@ -50,15 +51,14 @@ import top.app.market.ui.util.appDisplayName
 import top.app.market.ui.util.formatSize
 import top.app.market.viewmodel.ManualUpdateViewModel
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.ButtonDefaults
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.LoadingButton
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.basic.TextField
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.Card
+import top.app.market.ui.miuix.LoadingButton
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun ManualUpdateScreen(
@@ -85,7 +85,7 @@ fun ManualUpdateScreen(
                     .scrollEndHaptic()
                     .overScrollVertical()
                     .nestedScroll(scrollBehavior.nestedScrollConnection),
-                flingBehavior = rememberCOUIFlingBehavior(),
+                flingBehavior = ScrollableDefaults.flingBehavior(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(
                     start = innerPadding.calculateStartPadding(layoutDirection) + PageHorizontalPadding,
@@ -119,7 +119,7 @@ fun ManualUpdateScreen(
                         text = stringResource(Res.string.manual_update_check),
                         onClick = viewModel::check,
                         isLoading = state.loading,
-                        colors = ButtonDefaults.textButtonColorsPrimary(),
+                        colors = ButtonDefaults.buttonColorsPrimary(),
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -128,8 +128,8 @@ fun ManualUpdateScreen(
                     item(key = "error") {
                         Text(
                             text = state.errorMessage,
-                            color = COUITheme.colorScheme.error,
-                            style = COUITheme.textStyles.bodyXL,
+                            color = MiuixTheme.colorScheme.error,
+                            style = MiuixTheme.textStyles.headline1,
                             modifier = Modifier.padding(horizontal = 16.dp),
                         )
                     }
@@ -143,14 +143,14 @@ fun ManualUpdateScreen(
                         ) {
                             Text(
                                 text = stringResource(Res.string.manual_update_no_apk),
-                                color = COUITheme.colorScheme.labelPrimary,
-                                style = COUITheme.textStyles.bodyXL,
+                                color = MiuixTheme.colorScheme.onBackground,
+                                style = MiuixTheme.textStyles.headline1,
                             )
                             if (state.recognizedNoUpdate) {
                                 Text(
                                     text = stringResource(Res.string.manual_update_recognized_no_update),
-                                    color = COUITheme.colorScheme.labelSecondaryVariant,
-                                    style = COUITheme.textStyles.bodyM,
+                                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                                    style = MiuixTheme.textStyles.body2,
                                 )
                             }
                         }
@@ -176,7 +176,7 @@ fun ManualUpdateScreen(
                     }
                 }
             }
-            CouiVerticalScrollBar(
+            MiuixVerticalScrollBar(
                 listState = listState,
                 trackPadding = PaddingValues(
                     top = innerPadding.calculateTopPadding(),
@@ -217,7 +217,7 @@ private fun ManualUpdateResultCard(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
                     text = appDisplayName(app.displayName, app.source),
-                    style = COUITheme.textStyles.headlineXS,
+                    style = MiuixTheme.textStyles.headline2,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -226,8 +226,8 @@ private fun ManualUpdateResultCard(
                     app.packageName,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    style = COUITheme.textStyles.bodyM,
-                    color = COUITheme.colorScheme.labelSecondaryVariant,
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
                 Text(
                     stringResource(
@@ -237,21 +237,21 @@ private fun ManualUpdateResultCard(
                     ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    style = COUITheme.textStyles.bodyM,
-                    color = COUITheme.colorScheme.labelSecondaryVariant,
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
                 Text(
                     stringResource(Res.string.manual_update_available, app.versionName, app.versionCode.toString()),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    style = COUITheme.textStyles.bodyM,
-                    color = COUITheme.colorScheme.labelSecondaryVariant,
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
                 Text(
                     text = formatSize(app.apkSize),
-                    style = COUITheme.textStyles.bodyM,
+                    style = MiuixTheme.textStyles.body2,
                     maxLines = 1,
-                    color = COUITheme.colorScheme.labelSecondaryVariant,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
             AppActionButton(

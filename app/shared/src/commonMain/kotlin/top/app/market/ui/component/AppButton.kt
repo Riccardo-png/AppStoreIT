@@ -1,5 +1,6 @@
 package top.app.market.ui.component
 
+import top.app.market.ui.miuix.isDark
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
@@ -31,16 +32,14 @@ import top.app.market.resources.installing_short
 import top.app.market.resources.waiting_install_confirmation
 import top.app.market.ui.model.AppActionKind
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Button
-import io.github.suqi8.coui.kmp.basic.ButtonColors
-import io.github.suqi8.coui.kmp.basic.ButtonDefaults
-import io.github.suqi8.coui.kmp.basic.InstallLoadProgress
-import io.github.suqi8.coui.kmp.basic.InstallLoadProgressDefaults
-import io.github.suqi8.coui.kmp.basic.InstallLoadState
-import io.github.suqi8.coui.kmp.basic.InstallLoadStyle
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.basic.TextButtonColors
-import io.github.suqi8.coui.kmp.theme.COUITheme
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.ButtonColors
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.app.market.ui.miuix.InstallLoadProgress
+import top.app.market.ui.miuix.InstallLoadState
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButtonColors
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val AppButtonMinFontSize = 8.sp
 
@@ -136,7 +135,7 @@ fun AppButtonText(
     modifier: Modifier = Modifier,
     color: Color? = null,
 ) {
-    val style = ButtonDefaults.textStyleSmall()
+    val style = MiuixTheme.textStyles.body2
     val maxFontSize = style.fontSize.takeUnless { it == TextUnit.Unspecified } ?: 14.sp
     val minFontSize = if (maxFontSize.value < AppButtonMinFontSize.value) maxFontSize else AppButtonMinFontSize
     Text(
@@ -210,14 +209,14 @@ fun AppCompactButton(
 
 @Composable
 private fun tintedContainerColor(): Color =
-    COUITheme.colorScheme.primary.copy(alpha = if (COUITheme.colorScheme.isDark) 0.2f else 0.08f)
+    MiuixTheme.colorScheme.primary.copy(alpha = if (MiuixTheme.colorScheme.isDark) 0.2f else 0.08f)
 
 @Composable
 private fun appTintedButtonColors(): ButtonColors = ButtonDefaults.buttonColors(
     color = tintedContainerColor(),
     contentColor = contrastColor(
-        foreground = COUITheme.colorScheme.primary,
-        background = tintedContainerColor().compositeOver(COUITheme.colorScheme.backgroundWithCard),
+        foreground = MiuixTheme.colorScheme.primary,
+        background = tintedContainerColor().compositeOver(MiuixTheme.colorScheme.surface),
     ),
 )
 
@@ -267,9 +266,9 @@ fun AppActionButton(
             (percent ?: 0).coerceIn(0, 100) / 100f
         }
         val loadState = if (downloadState.isPaused) InstallLoadState.Paused else InstallLoadState.Loading
-        val primary = COUITheme.colorScheme.primary
+        val primary = MiuixTheme.colorScheme.primary
         val trackColor = tintedContainerColor()
-        val labelStyle = ButtonDefaults.textStyleSmall()
+        val labelStyle = MiuixTheme.textStyles.body2
         val textMeasurer = rememberTextMeasurer()
         val density = LocalDensity.current
         val minCapsuleWidth = remember(label, labelStyle, density) {
@@ -293,20 +292,16 @@ fun AppActionButton(
             state = loadState,
             progress = fraction,
             enabled = enabled,
-            style = InstallLoadStyle.Small,
-            colors = InstallLoadProgressDefaults.installLoadProgressColors(
-                progressColor = primary,
-                trackColor = trackColor,
-                contentColor = contrastColor(
-                    foreground = primary,
-                    background = trackColor.compositeOver(COUITheme.colorScheme.backgroundWithCard),
-                ),
-                onProgressContentColor = contrastColor(
-                    foreground = COUITheme.colorScheme.onPrimary,
-                    background = primary,
-                ),
+            progressColor = primary,
+            trackColor = trackColor,
+            contentColor = contrastColor(
+                foreground = primary,
+                background = trackColor.compositeOver(MiuixTheme.colorScheme.surface),
             ),
-            textStyle = labelStyle,
+            onProgressContentColor = contrastColor(
+                foreground = MiuixTheme.colorScheme.onPrimary,
+                background = primary,
+            ),
         )
         return
     }

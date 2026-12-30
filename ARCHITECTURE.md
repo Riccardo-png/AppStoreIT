@@ -7,7 +7,6 @@ app:android  ---> app:shared ---> domain
      \----------> data ---------> domain
 app:desktop  ---> app:shared ---> domain
      \----------> data ---------> domain
-     \----------> compat:coui-shader (Desktop dependency substitution)
 ```
 
 ---
@@ -18,8 +17,7 @@ app:desktop  ---> app:shared ---> domain
 | :--- | :--- |
 | `:domain` | 纯平台无关的领域模型（`AppSource`、`SourceCapabilities`、`MarketAppInfo`、`AppDetail`、`MarketLink`、`InstallerMode`、`InstallerFallbackMode`、`InstallerAttributionMode`、`ThemeColor*` 等）、策略解析器（如 `InstallerFallbackResolver`）与 Repository 契约。不依赖 Android、Compose、Ktor、DataStore 或 Koin。 |
 | `:data` | Repository 实现、本地持久化（DataStore Preferences + 文件缓存）、13 个应用源协议适配、纯客户端增量补丁合成引擎，以及 Android / Desktop 平台实现。通过 `dataModules` 暴露 Koin 装配图。 |
-| `:compat:coui-shader` | Desktop 端 Skiko `0.150.1` 兼容垫片，通过 Gradle `dependencySubstitution` 仅在 Desktop 配置下替换 `io.github.suqi8.coui.kmp:coui-shader(-desktop)`，桥接 COUI `RuntimeShader` / `RenderEffect` 与新版 Skiko API，Android 端不受影响。 |
-| `:app:shared` | 跨平台 Compose Multiplatform UI（基于 COUI 2.1.0）、页面导航（`NavDisplay`）、全部 ViewModel、Compose Resources 多语言资源与 `UiPlatform` 应用壳契约。 |
+| `:app:shared` | 跨平台 Compose Multiplatform UI（基于 miuix 0.9.5-rc07）、页面导航（`NavDisplay`）、全部 ViewModel、Compose Resources 多语言资源与 `UiPlatform` 应用壳契约。 |
 | `:app:android` | Android `Application` / `MainActivity`、Manifest 商店链接 Intent Filter、前台安装服务（`InstallForegroundService`）、安装结果广播接收器与 Android Koin 组合根。 |
 | `:app:desktop` | JVM Desktop 窗口入口、原生分发打包配置（MSI / DEB / DMG + ProGuard 7.9.1）与 Desktop Koin 组合根。 |
 
@@ -73,6 +71,6 @@ app:desktop  ---> app:shared ---> domain
 
 ## 6. UI 架构与跨平台渲染
 
-- **设计体系**：全面采用 **COUI 2.1.0（ColorOS 17）** 组件规范、实时材质模糊（`TopAppBarGlow`、`couiViewBlur`、`couiMaterialBlur`）与物理弹簧动效，详细组件与间距规则见 [CLAUDE.md](CLAUDE.md)。
-- **桌面端兼容**：`app:shared` 与 `app:desktop` 共用同一套 Compose UI 与 COUI 渲染，通过 `rememberIsWideScreen()` 自动切换 `NavigationRail` + `SmallTopAppBar`（宽屏）与底部导航 + 可折叠大标题 `TopAppBar`（窄屏），并为长列表提供 `CouiVerticalScrollBar`。
+- **设计体系**：全面采用 **miuix 0.9.5-rc07** 组件规范与背景模糊，详细组件与间距规则见 [CLAUDE.md](CLAUDE.md)。
+- **桌面端兼容**：`app:shared` 与 `app:desktop` 共用同一套 Compose UI 与 miuix 渲染，通过 `rememberIsWideScreen()` 自动切换 `NavigationRail` + `SmallTopAppBar`（宽屏）与底部导航 + 可折叠大标题 `TopAppBar`（窄屏），并为长列表提供 `MiuixVerticalScrollBar`。
 - **可选悬浮液态底栏**：保留独立实现的 `FloatingBottomBar`（`ui/component/liquid/*`、`ui/component/animation/*`），默认关闭，可于主题设置按需启用。

@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,27 +44,24 @@ import top.app.market.resources.saved_packages
 import top.app.market.ui.component.AppCompactButton
 import top.app.market.ui.component.AppIcon
 import top.app.market.ui.component.CardSegmentContainer
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.LoadingBox
 import top.app.market.ui.component.MarketEmptyState
 import top.app.market.ui.component.MarketScaffold
 import top.app.market.ui.component.PageVerticalPadding
-import top.app.market.ui.component.blur.panelBlur
 import top.app.market.ui.util.formatSize
 import top.app.market.ui.util.formatTimeHm
 import top.app.market.viewmodel.SavedPackagesViewModel
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.blur.MaterialBlurDefaults
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
-import io.github.suqi8.coui.kmp.layout.DialogDefaults
-import io.github.suqi8.coui.kmp.overlay.OverlayDialog
-import io.github.suqi8.coui.kmp.overlay.OverlayLoadingDialog
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.Text
+import top.app.market.ui.miuix.DialogButtonBar
+import top.app.market.ui.miuix.DialogButtonBarAction
+import top.yukonga.miuix.kmp.layout.DialogDefaults
+import top.app.market.ui.miuix.OverlayDialog
+import top.app.market.ui.miuix.OverlayLoadingDialog
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun SavedPackagesScreen(
@@ -100,7 +98,7 @@ fun SavedPackagesScreen(
                     .scrollEndHaptic()
                     .overScrollVertical()
                     .nestedScroll(scrollBehavior.nestedScrollConnection),
-                flingBehavior = rememberCOUIFlingBehavior(),
+                flingBehavior = ScrollableDefaults.flingBehavior(),
                 contentPadding = PaddingValues(
                     start = innerPadding.calculateStartPadding(layoutDirection),
                     end = innerPadding.calculateEndPadding(layoutDirection),
@@ -135,7 +133,7 @@ fun SavedPackagesScreen(
                     }
                 }
             }
-            CouiVerticalScrollBar(
+            MiuixVerticalScrollBar(
                 listState = listState,
                 trackPadding = PaddingValues(
                     top = innerPadding.calculateTopPadding(),
@@ -170,14 +168,10 @@ private fun InstallWaitingDialog(
     show: Boolean,
     packageName: String,
 ) {
-    val blur = panelBlur(MaterialBlurDefaults::dialog)
     OverlayLoadingDialog(
         show = show,
         title = stringResource(Res.string.installing_short),
         text = stringResource(Res.string.install_waiting_message, packageName),
-        backgroundModifier = blur?.backgroundModifier ?: Modifier,
-        backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-        materialStroke = blur != null,
         onDismissRequest = {},
     )
 }
@@ -188,14 +182,10 @@ private fun InstallSuccessDialog(
     packageName: String,
     onDismiss: () -> Unit,
 ) {
-    val blur = panelBlur(MaterialBlurDefaults::dialog)
     OverlayDialog(
         show = show,
         title = stringResource(Res.string.install_success_title),
         summary = stringResource(Res.string.install_success_message, packageName),
-        backgroundModifier = blur?.backgroundModifier ?: Modifier,
-        backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-        materialStroke = blur != null,
         onDismissRequest = onDismiss,
     ) {
         DialogButtonBar(
@@ -216,14 +206,10 @@ private fun DeleteSavedPackageDialog(
     onDismiss: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    val blur = panelBlur(MaterialBlurDefaults::dialog)
     OverlayDialog(
         show = show,
         title = stringResource(Res.string.delete),
         summary = stringResource(Res.string.saved_package_delete_confirm, packageName),
-        backgroundModifier = blur?.backgroundModifier ?: Modifier,
-        backgroundColor = blur?.backgroundColor ?: DialogDefaults.backgroundColor(),
-        materialStroke = blur != null,
         onDismissRequest = onDismiss,
     ) {
         DialogButtonBar(
@@ -274,15 +260,15 @@ private fun SavedPackageRow(
                     pkg.packageName,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    style = COUITheme.textStyles.bodyM,
-                    color = COUITheme.colorScheme.labelSecondaryVariant,
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
                 Text(
                     packageSummary(pkg),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    style = COUITheme.textStyles.bodyM,
-                    color = COUITheme.colorScheme.labelSecondaryVariant,
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
         }

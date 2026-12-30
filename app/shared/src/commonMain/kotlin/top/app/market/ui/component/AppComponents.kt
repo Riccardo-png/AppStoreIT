@@ -70,24 +70,22 @@ import top.app.market.ui.util.formatSize
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.CardColors
-import io.github.suqi8.coui.kmp.basic.CardDefaults
-import io.github.suqi8.coui.kmp.basic.DividerDefaults
-import io.github.suqi8.coui.kmp.basic.DropdownImpl
-import io.github.suqi8.coui.kmp.basic.EmptyState
-import io.github.suqi8.coui.kmp.basic.EmptyStateSizeType
-import io.github.suqi8.coui.kmp.basic.HorizontalDivider
-import io.github.suqi8.coui.kmp.basic.InfiniteProgressIndicator
-import io.github.suqi8.coui.kmp.basic.ListPopupColumn
-import io.github.suqi8.coui.kmp.basic.PopupPositionProvider
-import io.github.suqi8.coui.kmp.basic.TagView
-import io.github.suqi8.coui.kmp.basic.TagViewDefaults
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.overlay.OverlayListPopup
-import io.github.suqi8.coui.kmp.squircle.squircleBorder
-import io.github.suqi8.coui.kmp.squircle.squircleClip
-import io.github.suqi8.coui.kmp.theme.COUITheme
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardColors
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.DividerDefaults
+import top.yukonga.miuix.kmp.basic.DropdownImpl
+import top.app.market.ui.miuix.EmptyState
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
+import top.yukonga.miuix.kmp.basic.ListPopupColumn
+import top.yukonga.miuix.kmp.basic.PopupPositionProvider
+import top.app.market.ui.miuix.TagView
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.overlay.OverlayListPopup
+import top.yukonga.miuix.kmp.squircle.squircleBorder
+import top.yukonga.miuix.kmp.squircle.squircleClip
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import coil3.Image as CoilImage
 
 @Composable
@@ -199,8 +197,8 @@ fun RelatedAppsCard(
     title: (MarketAppInfo) -> String = { app -> app.displayName },
     summary: (MarketAppInfo) -> String,
     colors: CardColors = CardDefaults.defaultColors(
-        color = COUITheme.colorScheme.backgroundWithCard,
-        contentColor = COUITheme.colorScheme.labelPrimary,
+        color = MiuixTheme.colorScheme.surface,
+        contentColor = MiuixTheme.colorScheme.onBackground,
     ),
     action: @Composable (MarketAppInfo) -> Unit,
 ) {
@@ -221,7 +219,7 @@ fun RelatedAppsCard(
                 )
                 if (index < apps.lastIndex) {
                     HorizontalDivider(
-                        modifier = Modifier.padding(start = 72.dp, end = DividerDefaults.CardInset),
+                        modifier = Modifier.padding(start = 72.dp, end = 16.dp),
                         thickness = DividerDefaults.Thickness,
                         color = DividerDefaults.DividerColor,
                     )
@@ -260,16 +258,16 @@ fun RelatedAppRow(
             ) {
                 Text(
                     text = appDisplayName(title, app.source),
-                    color = COUITheme.colorScheme.labelPrimary,
-                    style = COUITheme.textStyles.headlineXS,
+                    color = MiuixTheme.colorScheme.onBackground,
+                    style = MiuixTheme.textStyles.headline2,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = summary,
-                    color = COUITheme.colorScheme.labelSecondaryVariant,
-                    style = COUITheme.textStyles.bodyM,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                    style = MiuixTheme.textStyles.body2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -294,7 +292,6 @@ fun MarketEmptyState(
     subtitle: String? = null,
     actionText: String? = null,
     onActionClick: (() -> Unit)? = null,
-    sizeType: EmptyStateSizeType = EmptyStateSizeType.Auto,
     illustration: (@Composable () -> Unit)? = null,
 ) {
     EmptyState(
@@ -303,7 +300,6 @@ fun MarketEmptyState(
         subtitle = subtitle,
         actionText = actionText,
         onActionClick = onActionClick,
-        sizeType = sizeType,
         illustration = illustration,
     )
 }
@@ -391,7 +387,7 @@ fun AppRow(
                             appDisplayName(app.displayName, app.source),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            style = COUITheme.textStyles.headlineXS,
+                            style = MiuixTheme.textStyles.headline2,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.weight(1f, fill = false),
                         )
@@ -419,8 +415,8 @@ fun AppRow(
                             versionSizeText,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            style = COUITheme.textStyles.bodyM,
-                            color = COUITheme.colorScheme.labelSecondaryVariant,
+                            style = MiuixTheme.textStyles.body2,
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                         UpdateChangeLogText(
                             text = app.changeLog.ifBlank { noChangeLogText },
@@ -434,15 +430,15 @@ fun AppRow(
                             app.publisherName.ifBlank { app.packageName },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            style = COUITheme.textStyles.bodyM,
-                            color = COUITheme.colorScheme.labelSecondaryVariant,
+                            style = MiuixTheme.textStyles.body2,
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                         Text(
                             versionSizeText,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            style = COUITheme.textStyles.bodyM,
-                            color = COUITheme.colorScheme.labelSecondaryVariant,
+                            style = MiuixTheme.textStyles.body2,
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                     }
                 }
@@ -489,17 +485,14 @@ fun AppRow(
     }
 }
 
-/** 搜尋與多源標籤（採用 COUI 原生 [TagView]）。 */
+/** 搜尋與多源標籤（見 [TagView]）。 */
 @Composable
 private fun SearchTag(text: String, modifier: Modifier = Modifier) {
     TagView(
         text = text,
         modifier = modifier,
-        colors = TagViewDefaults.tagViewColors(
-            containerColor = COUITheme.colorScheme.labelSecondaryVariant.copy(alpha = 0.15f),
-            contentColor = COUITheme.colorScheme.labelSecondaryVariant,
-        ),
-        insideMargin = PaddingValues(horizontal = 5.dp, vertical = 1.dp),
+        containerColor = MiuixTheme.colorScheme.onSurfaceVariantSummary.copy(alpha = 0.15f),
+        contentColor = MiuixTheme.colorScheme.onSurfaceVariantSummary,
     )
 }
 
@@ -512,13 +505,13 @@ private fun UpdateChangeLogText(
     onLongPress: (() -> Unit)?,
 ) {
     val textMeasurer = rememberTextMeasurer()
-    val style = COUITheme.textStyles.bodyM
-    val bodyColor = COUITheme.colorScheme.labelSecondaryVariant
-    val actionColor = COUITheme.colorScheme.primary
+    val style = MiuixTheme.textStyles.body2
+    val bodyColor = MiuixTheme.colorScheme.onSurfaceVariantSummary
+    val actionColor = MiuixTheme.colorScheme.primary
     val expandText = stringResource(Res.string.expand_change_log)
     val collapseText = stringResource(Res.string.collapse_change_log)
-    val cardSurfaceColor = COUITheme.colorScheme.cardBackground.compositeOver(
-        COUITheme.colorScheme.backgroundWithCard
+    val cardSurfaceColor = MiuixTheme.colorScheme.surfaceContainer.compositeOver(
+        MiuixTheme.colorScheme.surface
     )
 
     BoxWithConstraints(Modifier.fillMaxWidth()) {

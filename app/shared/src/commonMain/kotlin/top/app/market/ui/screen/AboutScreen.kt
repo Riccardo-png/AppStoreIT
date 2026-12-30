@@ -1,5 +1,8 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.gestures.ScrollableDefaults
+import top.app.market.ui.miuix.isDark
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -63,7 +66,7 @@ import top.app.market.resources.checking_for_updates
 import top.app.market.resources.ic_launcher
 import top.app.market.viewmodel.AppUpdateEvent
 import top.app.market.viewmodel.AppUpdateViewModel
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.PageHorizontalPadding
 import top.app.market.ui.component.PageVerticalPadding
 import top.app.market.ui.component.blur.BlurredBar
@@ -71,43 +74,37 @@ import top.app.market.ui.component.blur.ColorBlendToken
 import top.app.market.ui.component.blur.LocalPageBackdrop
 import top.app.market.ui.component.blur.rememberBlurBackdrop
 import top.app.market.ui.component.blur.rememberBlurEnabled
-import top.app.market.ui.component.blur.rememberMaterialBackdropProvider
-import top.app.market.ui.component.blur.rememberPopupMaterialBlur
 import top.app.market.ui.component.effect.BgEffectBackground
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.CardDefaults
-import io.github.suqi8.coui.kmp.basic.CardListGroup
-import io.github.suqi8.coui.kmp.basic.Icon
-import io.github.suqi8.coui.kmp.basic.IconButton
-import io.github.suqi8.coui.kmp.basic.COUIScrollBehavior
-import io.github.suqi8.coui.kmp.basic.Scaffold
-import io.github.suqi8.coui.kmp.basic.ScrollBehavior
-import io.github.suqi8.coui.kmp.basic.SmallTopAppBar
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.blur.BlendColorEntry
-import io.github.suqi8.coui.kmp.blur.BlurBlendMode
-import io.github.suqi8.coui.kmp.blur.BlurColors
-import io.github.suqi8.coui.kmp.blur.BlurDefaults
-import io.github.suqi8.coui.kmp.blur.isRuntimeShaderSupported
-import io.github.suqi8.coui.kmp.blur.layerBackdrop
-import io.github.suqi8.coui.kmp.blur.textureBlur
-import io.github.suqi8.coui.kmp.effect.LocalMaterialBackdrop
-import io.github.suqi8.coui.kmp.effect.LocalPopupMaterialBlur
-import io.github.suqi8.coui.kmp.icon.COUIIcons
-import io.github.suqi8.coui.kmp.icon.extended.Back
-import io.github.suqi8.coui.kmp.preference.ArrowPreference
-import io.github.suqi8.coui.kmp.preference.PreferenceCategory
-import io.github.suqi8.coui.kmp.preference.PreferenceCategoryDefaults
-import io.github.suqi8.coui.kmp.squircle.SquircleShape
-import io.github.suqi8.coui.kmp.squircle.squircleClip
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.theme.COUITheme.colorScheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.app.market.ui.miuix.CardListGroup
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.blur.BlendColorEntry
+import top.yukonga.miuix.kmp.blur.BlurBlendMode
+import top.yukonga.miuix.kmp.blur.BlurColors
+import top.yukonga.miuix.kmp.blur.BlurDefaults
+import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.blur.textureBlur
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.app.market.ui.miuix.Back
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.app.market.ui.miuix.PreferenceCategory
+import top.app.market.ui.miuix.PreferenceCategoryDefaults
+import top.yukonga.miuix.kmp.squircle.squircleClip
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun AboutScreen(
@@ -115,7 +112,7 @@ fun AboutScreen(
     onBack: () -> Unit = {},
     onOpenUrl: (String) -> Unit = {},
 ) {
-    val scrollBehavior = COUIScrollBehavior()
+    val scrollBehavior = MiuixScrollBehavior()
     val lazyListState = rememberLazyListState()
     // 视差进度逐帧变化：只以 State 传递，读取下沉到顶栏槽位与 graphicsLayer
     val scrollProgress = remember {
@@ -136,32 +133,28 @@ fun AboutScreen(
     val collapsed by remember { derivedStateOf { scrollProgress.value == 1f } }
 
     val backdrop = rememberBlurBackdrop()
-    val materialBackdrop = rememberMaterialBackdropProvider(backdrop)
-    val popupBlur = rememberPopupMaterialBlur(backdrop)
     val blurActive = backdrop != null && collapsed
 
     Scaffold(
         topBar = {
             CompositionLocalProvider(
-                LocalMaterialBackdrop provides materialBackdrop,
                 LocalPageBackdrop provides backdrop,
-                LocalPopupMaterialBlur provides popupBlur,
             ) {
                 BlurredBar(backdrop = backdrop, blurActive = blurActive) {
                     SmallTopAppBar(
                         title = stringResource(Res.string.about_title),
                         scrollBehavior = scrollBehavior,
-                        color = if (blurActive || !collapsed) Color.Transparent else colorScheme.backgroundWithCard,
-                        titleColor = colorScheme.labelPrimary.copy(
+                        color = if (blurActive || !collapsed) Color.Transparent else colorScheme.surface,
+                        titleColor = colorScheme.onBackground.copy(
                             alpha = ((scrollProgress.value - 0.35f) / 0.65f).coerceIn(0f, 1f)
                         ),
                         navigationIcon = {
                             val layoutDirection = LocalLayoutDirection.current
                             IconButton(onClick = onBack) {
                                 Icon(
-                                    imageVector = COUIIcons.Back,
+                                    imageVector = MiuixIcons.Back,
                                     contentDescription = stringResource(Res.string.back),
-                                    tint = colorScheme.labelPrimary,
+                                    tint = colorScheme.onBackground,
                                     modifier = Modifier.graphicsLayer {
                                         scaleX = if (layoutDirection == LayoutDirection.Rtl) -1f else 1f
                                     },
@@ -178,7 +171,6 @@ fun AboutScreen(
     ) { innerPadding ->
         CompositionLocalProvider(
             LocalPageBackdrop provides backdrop,
-            LocalPopupMaterialBlur provides popupBlur,
         ) {
             Box(modifier = if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier) {
                 AboutContent(
@@ -318,7 +310,7 @@ private fun AboutContent(
                         if (backdrop != null) {
                             Modifier.textureBlur(
                                 backdrop = backdrop,
-                                shape = SquircleShape(CardDefaults.CornerRadius),
+                                shape = RoundedCornerShape(CardDefaults.CornerRadius),
                                 blurRadius = 150f,
                                 noiseCoefficient = BlurDefaults.NoiseCoefficient,
                                 colors = BlurColors(blendColors = logoBlend),
@@ -328,8 +320,8 @@ private fun AboutContent(
                         } else Modifier
                     ),
                 text = misc.VersionInfo.APP_NAME,
-                color = colorScheme.labelPrimary,
-                style = COUITheme.textStyles.display,
+                color = colorScheme.onBackground,
+                style = MiuixTheme.textStyles.title1,
                 fontWeight = FontWeight.Bold,
             )
             Text(
@@ -340,9 +332,9 @@ private fun AboutContent(
                         scaleX = 1 - versionCodeProgress() * 0.05f
                         scaleY = 1 - versionCodeProgress() * 0.05f
                     },
-                color = colorScheme.labelSecondaryVariant,
+                color = colorScheme.onSurfaceVariantSummary,
                 text = "v${misc.VersionInfo.VERSION_NAME} (${misc.VersionInfo.VERSION_CODE})",
-                style = COUITheme.textStyles.bodyM,
+                style = MiuixTheme.textStyles.body2,
                 textAlign = TextAlign.Center,
             )
         }
@@ -355,7 +347,7 @@ private fun AboutContent(
                     .scrollEndHaptic()
                     .overScrollVertical()
                     .nestedScroll(scrollBehavior.nestedScrollConnection),
-                flingBehavior = rememberCOUIFlingBehavior(),
+                flingBehavior = ScrollableDefaults.flingBehavior(),
                 contentPadding = PaddingValues(
                     top = scrollPadding.calculateTopPadding(),
                     start = scrollPadding.calculateStartPadding(layoutDirection),
@@ -385,7 +377,7 @@ private fun AboutContent(
                                 if (backdrop != null) {
                                     Modifier.textureBlur(
                                         backdrop = backdrop,
-                                        shape = SquircleShape(CardDefaults.CornerRadius),
+                                        shape = RoundedCornerShape(CardDefaults.CornerRadius),
                                         blurRadius = 60f,
                                         noiseCoefficient = BlurDefaults.NoiseCoefficient,
                                         colors = BlurColors(blendColors = cardBlendColors),
@@ -394,7 +386,7 @@ private fun AboutContent(
                                 } else Modifier
                             )
                         val cardColors = CardDefaults.defaultColors(
-                            color = if (backdrop != null && blurEnabled) Color.Transparent else colorScheme.cardBackground,
+                            color = if (backdrop != null && blurEnabled) Color.Transparent else colorScheme.surfaceContainer,
                         )
                         PreferenceCategory(title = stringResource(Res.string.about_project))
                         Card(modifier = cardModifier, colors = cardColors) {
@@ -450,7 +442,7 @@ private fun AboutContent(
                                     Triple("kotlinx.coroutines", "github.com/Kotlin/kotlinx.coroutines", "https://github.com/Kotlin/kotlinx.coroutines"),
                                     Triple("kotlinx.serialization", "github.com/Kotlin/kotlinx.serialization", "https://github.com/Kotlin/kotlinx.serialization"),
                                     Triple("ktor", "github.com/ktorio/ktor", "https://github.com/ktorio/ktor"),
-                                    Triple("COUI", "github.com/suqi8/coui", "https://github.com/suqi8/coui"),
+                                    Triple("Miuix", "github.com/compose-miuix-ui/miuix", "https://github.com/compose-miuix-ui/miuix"),
                                     Triple("Shizuku", "github.com/HSSkyBoy/Shizuku", "https://github.com/HSSkyBoy/Shizuku"),
                                 )
                             }
@@ -471,7 +463,7 @@ private fun AboutContent(
                     }
                 }
             }
-            CouiVerticalScrollBar(
+            MiuixVerticalScrollBar(
                 listState = lazyListState,
                 trackPadding = PaddingValues(top = scrollPadding.calculateTopPadding()),
             )

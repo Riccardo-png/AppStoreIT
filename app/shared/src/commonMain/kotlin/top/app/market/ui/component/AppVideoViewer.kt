@@ -56,18 +56,18 @@ import io.github.kdroidfilter.composemediaplayer.VideoPlayerSurface
 import io.github.kdroidfilter.composemediaplayer.rememberVideoPlayerState
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.Icon
-import io.github.suqi8.coui.kmp.basic.IconButton
-import io.github.suqi8.coui.kmp.basic.InfiniteProgressIndicator
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.icon.COUIIcons
-import io.github.suqi8.coui.kmp.icon.extended.Close
-import io.github.suqi8.coui.kmp.icon.extended.Pause
-import io.github.suqi8.coui.kmp.icon.extended.Play
-import io.github.suqi8.coui.kmp.icon.extended.VolumeOff
-import io.github.suqi8.coui.kmp.icon.extended.VolumeUp
-import io.github.suqi8.coui.kmp.squircle.squircleClip
-import io.github.suqi8.coui.kmp.theme.COUITheme
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.app.market.ui.miuix.Close
+import top.app.market.ui.miuix.Pause
+import top.app.market.ui.miuix.Play
+import top.app.market.ui.miuix.VolumeOff
+import top.app.market.ui.miuix.VolumeUp
+import top.yukonga.miuix.kmp.squircle.squircleClip
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import kotlin.math.roundToInt
 
 private const val VIDEO_VIEWER_ANIM_MS = 400
@@ -183,7 +183,7 @@ private fun VideoPlaybackLayer(
             Text(
                 text = stringResource(Res.string.video_load_failed),
                 color = Color.White,
-                style = COUITheme.textStyles.bodyXL,
+                style = MiuixTheme.textStyles.headline1,
                 modifier = Modifier.align(Alignment.Center),
             )
         }
@@ -196,7 +196,7 @@ private fun VideoPlaybackLayer(
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
             Icon(
-                imageVector = COUIIcons.Close,
+                imageVector = MiuixIcons.Close,
                 contentDescription = stringResource(Res.string.video_close),
                 tint = Color.White,
             )
@@ -215,7 +215,7 @@ private fun VideoPlaybackLayer(
             val playing = playerState.isPlaying
             IconButton(onClick = { if (playing) playerState.pause() else playerState.play() }) {
                 Icon(
-                    imageVector = if (playing) COUIIcons.Pause else COUIIcons.Play,
+                    imageVector = if (playing) MiuixIcons.Pause else MiuixIcons.Play,
                     contentDescription = stringResource(
                         if (playing) Res.string.video_pause else Res.string.video_play
                     ),
@@ -225,7 +225,7 @@ private fun VideoPlaybackLayer(
             Text(
                 text = playerState.positionText,
                 color = Color.White,
-                style = COUITheme.textStyles.bodyS,
+                style = MiuixTheme.textStyles.footnote1,
             )
             VideoProgressBar(
                 progress = { playerState.sliderPos },
@@ -238,7 +238,7 @@ private fun VideoPlaybackLayer(
             Text(
                 text = playerState.durationText,
                 color = Color.White,
-                style = COUITheme.textStyles.bodyS,
+                style = MiuixTheme.textStyles.footnote1,
             )
             var volumeBeforeMute by remember { mutableFloatStateOf(playerState.volume) }
             val muted = playerState.volume == 0f
@@ -253,7 +253,7 @@ private fun VideoPlaybackLayer(
                 },
             ) {
                 Icon(
-                    imageVector = if (muted) COUIIcons.VolumeOff else COUIIcons.VolumeUp,
+                    imageVector = if (muted) MiuixIcons.VolumeOff else MiuixIcons.VolumeUp,
                     contentDescription = stringResource(
                         if (muted) Res.string.video_unmute else Res.string.video_mute
                     ),

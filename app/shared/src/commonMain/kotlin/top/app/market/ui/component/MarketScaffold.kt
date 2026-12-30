@@ -1,5 +1,7 @@
 package top.app.market.ui.component
 
+import top.app.market.ui.miuix.responseSpring
+import top.app.market.ui.miuix.isDark
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -64,35 +66,27 @@ import top.app.market.ui.component.blur.LocalPageBackdrop
 import top.app.market.ui.component.blur.progressiveBarBlur
 import top.app.market.ui.component.blur.progressiveBottomBarBlur
 import top.app.market.ui.component.blur.rememberBlurBackdrop
-import top.app.market.ui.component.blur.rememberMaterialBackdropProvider
-import top.app.market.ui.component.blur.rememberPopupMaterialBlur
 import top.app.market.ui.util.rememberIsWideScreen
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.anim.couiSpring
-import io.github.suqi8.coui.kmp.basic.COUIScrollBehavior
-import io.github.suqi8.coui.kmp.basic.Icon
-import io.github.suqi8.coui.kmp.basic.IconButton
-import io.github.suqi8.coui.kmp.basic.Scaffold
-import io.github.suqi8.coui.kmp.basic.ScrollBehavior
-import io.github.suqi8.coui.kmp.basic.SmallTitle
-import io.github.suqi8.coui.kmp.basic.SmallTopAppBar
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.basic.TopAppBar
-import io.github.suqi8.coui.kmp.basic.TopAppBarDefaults
-import io.github.suqi8.coui.kmp.basic.TopAppBarSearchState
-import io.github.suqi8.coui.kmp.basic.VerticalScrollBar
-import io.github.suqi8.coui.kmp.basic.glowScrollOffsetPx
-import io.github.suqi8.coui.kmp.basic.rememberScrollBarAdapter
-import io.github.suqi8.coui.kmp.blur.LayerBackdrop
-import io.github.suqi8.coui.kmp.blur.TopAppBarGlow
-import io.github.suqi8.coui.kmp.blur.layerBackdrop
-import io.github.suqi8.coui.kmp.effect.LocalMaterialBackdrop
-import io.github.suqi8.coui.kmp.effect.LocalPopupMaterialBlur
-import io.github.suqi8.coui.kmp.icon.COUIIcons
-import io.github.suqi8.coui.kmp.icon.extended.Back
-import io.github.suqi8.coui.kmp.interfaces.ExperimentalScrollBarApi
-import io.github.suqi8.coui.kmp.theme.COUITheme
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import top.yukonga.miuix.kmp.basic.SmallTitle
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TopAppBar
+import top.yukonga.miuix.kmp.basic.TopAppBarDefaults
+import top.yukonga.miuix.kmp.basic.VerticalScrollBar
+import top.yukonga.miuix.kmp.basic.rememberScrollBarAdapter
+import top.yukonga.miuix.kmp.blur.LayerBackdrop
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.app.market.ui.miuix.Back
+import top.yukonga.miuix.kmp.interfaces.ExperimentalScrollBarApi
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
  * Large collapsible top bar on phones; pinned [SmallTopAppBar] on wide screens where the side
@@ -102,27 +96,12 @@ import io.github.suqi8.coui.kmp.theme.COUITheme
 fun AdaptiveTopAppBar(
     title: String,
     scrollBehavior: ScrollBehavior,
-    color: Color = COUITheme.colorScheme.backgroundWithCard,
-    backdrop: LayerBackdrop? = null,
+    color: Color = MiuixTheme.colorScheme.surface,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
-    searchState: TopAppBarSearchState? = null,
     settingsHomeStyle: Boolean = false,
     bottomContent: @Composable () -> Unit = {},
 ) {
-    val glowContent: (@Composable BoxScope.() -> Unit)? = if (backdrop != null) {
-        {
-            TopAppBarGlow(
-                backdrop = backdrop,
-                scrollOffsetPx = scrollBehavior.glowScrollOffsetPx(),
-                isDark = COUITheme.colorScheme.isDark,
-                baseColor = COUITheme.colorScheme.backgroundWithCard,
-                enabled = true,
-            )
-        }
-    } else {
-        null
-    }
     if (rememberIsWideScreen()) {
         SmallTopAppBar(
             title = title,
@@ -130,7 +109,6 @@ fun AdaptiveTopAppBar(
             scrollBehavior = scrollBehavior,
             navigationIcon = navigationIcon,
             actions = actions,
-            glow = glowContent,
             bottomContent = bottomContent,
         )
     } else {
@@ -140,19 +118,14 @@ fun AdaptiveTopAppBar(
             scrollBehavior = scrollBehavior,
             navigationIcon = navigationIcon,
             actions = actions,
-            expandedHeight = if (settingsHomeStyle) 116.dp else TopAppBarDefaults.ExpandedHeight,
-            largeTitleFontSize = if (settingsHomeStyle) 40.sp else TopAppBarDefaults.largeTitleFontSize(),
-            titlePadding = if (settingsHomeStyle) 24.dp else Dp.Unspecified,
-            largeTitleBottomMargin = if (settingsHomeStyle) 18.dp else Dp.Unspecified,
-            glow = glowContent,
-            searchState = searchState,
+            titlePadding = if (settingsHomeStyle) 24.dp else TopAppBarDefaults.TitlePadding,
             bottomContent = bottomContent,
         )
     }
 }
 
 /**
- * COUI top app bar variant whose expanded title area accepts arbitrary content. The measurement
+ * Top app bar variant whose expanded title area accepts arbitrary content. The measurement
  * and placement rules mirror TopAppBarLayout so the compact title stays centered while the
  * expanded content drives the collapse range.
  */
@@ -161,7 +134,7 @@ fun CollapsibleContentTopAppBar(
     title: String,
     scrollBehavior: ScrollBehavior,
     modifier: Modifier = Modifier,
-    color: Color = COUITheme.colorScheme.backgroundWithCard,
+    color: Color = MiuixTheme.colorScheme.surface,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     expandedContentBehindToolbar: Boolean = false,
@@ -191,11 +164,11 @@ fun CollapsibleContentTopAppBar(
 
     LaunchedEffect(compactContentVisible) {
         if (compactContentVisible) {
-            val showSpec = couiSpring<Float>(response = 0.3f, bounce = 0f)
+            val showSpec = responseSpring<Float>(response = 0.3f, bounce = 0f)
             launch { compactTitleAlpha.animateTo(1f, showSpec) }
             launch { compactTitleTranslationY.animateTo(0f, showSpec) }
         } else {
-            val hideSpec = couiSpring<Float>(response = 0.15f, bounce = 0f)
+            val hideSpec = responseSpring<Float>(response = 0.15f, bounce = 0f)
             launch { compactTitleAlpha.animateTo(0f, hideSpec) }
             launch { compactTitleTranslationY.animateTo(20f, hideSpec) }
         }
@@ -206,14 +179,14 @@ fun CollapsibleContentTopAppBar(
             Box(
                 Modifier
                     .layoutId("navigationIcon")
-                    .padding(start = TopAppBarDefaults.HorizontalPaddingCompact),
+                    .padding(start = 16.dp),
             ) {
                 navigationIcon()
             }
             Box(
                 Modifier
                     .layoutId("title")
-                    .padding(horizontal = TopAppBarDefaults.HorizontalPaddingCompact)
+                    .padding(horizontal = 16.dp)
                     .graphicsLayer {
                         alpha = compactTitleAlpha.value
                         translationY = compactTitleTranslationY.value
@@ -221,8 +194,8 @@ fun CollapsibleContentTopAppBar(
             ) {
                 Text(
                     text = title,
-                    color = COUITheme.colorScheme.labelPrimary,
-                    fontSize = COUITheme.textStyles.headlineM.fontSize,
+                    color = MiuixTheme.colorScheme.onBackground,
+                    fontSize = MiuixTheme.textStyles.title4.fontSize,
                     fontWeight = FontWeight.Medium,
                     overflow = TextOverflow.Ellipsis,
                     softWrap = false,
@@ -231,7 +204,7 @@ fun CollapsibleContentTopAppBar(
             Box(
                 Modifier
                     .layoutId("actions")
-                    .padding(end = TopAppBarDefaults.HorizontalPaddingCompact),
+                    .padding(end = 16.dp),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -361,7 +334,7 @@ fun CollapsibleMarketScaffold(
     onBack: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},
     expandedContentBehindToolbar: Boolean = false,
-    expandedNavigationIconTint: Color = COUITheme.colorScheme.labelPrimary,
+    expandedNavigationIconTint: Color = MiuixTheme.colorScheme.onBackground,
     showNavigationIcon: Boolean = true,
     applyWindowInsets: Boolean = true,
     expandedContent: @Composable () -> Unit,
@@ -371,28 +344,24 @@ fun CollapsibleMarketScaffold(
         scrollBehavior: ScrollBehavior,
     ) -> Unit,
 ) {
-    val scrollBehavior = COUIScrollBehavior()
+    val scrollBehavior = MiuixScrollBehavior()
     val backdrop = rememberBlurBackdrop()
-    val materialBackdrop = rememberMaterialBackdropProvider(backdrop)
-    val popupBlur = rememberPopupMaterialBlur(backdrop)
     val blurActive = backdrop != null
-    val barColor = if (blurActive) Color.Transparent else COUITheme.colorScheme.backgroundWithCard
+    val barColor = if (blurActive) Color.Transparent else MiuixTheme.colorScheme.surface
     val navigationIconTint = if (expandedContentBehindToolbar) {
         lerp(
             expandedNavigationIconTint,
-            COUITheme.colorScheme.labelPrimary,
+            MiuixTheme.colorScheme.onBackground,
             (scrollBehavior.state.collapsedFraction * 3f).coerceIn(0f, 1f),
         )
     } else {
-        COUITheme.colorScheme.labelPrimary
+        MiuixTheme.colorScheme.onBackground
     }
 
     Scaffold(
         topBar = {
             CompositionLocalProvider(
-                LocalMaterialBackdrop provides materialBackdrop,
                 LocalPageBackdrop provides backdrop,
-                LocalPopupMaterialBlur provides popupBlur,
             ) {
                 BlurredBar(backdrop = backdrop, blurActive = blurActive) {
                     CollapsibleContentTopAppBar(
@@ -404,7 +373,7 @@ fun CollapsibleMarketScaffold(
                                 val layoutDirection = LocalLayoutDirection.current
                                 IconButton(onClick = onBack) {
                                     Icon(
-                                        imageVector = COUIIcons.Back,
+                                        imageVector = MiuixIcons.Back,
                                         contentDescription = stringResource(Res.string.back),
                                         tint = navigationIconTint,
                                         modifier = Modifier.graphicsLayer {
@@ -431,7 +400,6 @@ fun CollapsibleMarketScaffold(
         val backdropModifier = if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier
         CompositionLocalProvider(
             LocalPageBackdrop provides backdrop,
-            LocalPopupMaterialBlur provides popupBlur,
         ) {
             content(innerPadding, backdropModifier, scrollBehavior)
         }
@@ -447,37 +415,31 @@ fun MarketScaffold(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     actions: @Composable RowScope.() -> Unit = {},
-    searchState: TopAppBarSearchState? = null,
     bottomContent: @Composable (ScrollBehavior) -> Unit = {},
     content: @Composable (innerPadding: PaddingValues, backdropModifier: Modifier, scrollBehavior: ScrollBehavior) -> Unit,
 ) {
-    val scrollBehavior = COUIScrollBehavior()
+    val scrollBehavior = MiuixScrollBehavior()
     val backdrop = rememberBlurBackdrop()
-    val materialBackdrop = rememberMaterialBackdropProvider(backdrop)
-    val popupBlur = rememberPopupMaterialBlur(backdrop)
     val blurActive = backdrop != null
-    val barColor = if (blurActive) Color.Transparent else COUITheme.colorScheme.backgroundWithCard
+    val barColor = if (blurActive) Color.Transparent else MiuixTheme.colorScheme.surface
 
     Scaffold(
         modifier = modifier,
         topBar = {
             CompositionLocalProvider(
-                LocalMaterialBackdrop provides materialBackdrop,
                 LocalPageBackdrop provides backdrop,
-                LocalPopupMaterialBlur provides popupBlur,
             ) {
                 AdaptiveTopAppBar(
                     title = title,
                     color = barColor,
-                    backdrop = backdrop.takeIf { blurActive },
                     scrollBehavior = scrollBehavior,
                     navigationIcon = {
                         val layoutDirection = LocalLayoutDirection.current
                         IconButton(onClick = onBack) {
                             Icon(
-                                imageVector = COUIIcons.Back,
+                                imageVector = MiuixIcons.Back,
                                 contentDescription = stringResource(Res.string.back),
-                                tint = COUITheme.colorScheme.labelPrimary,
+                                tint = MiuixTheme.colorScheme.onBackground,
                                 modifier = Modifier.graphicsLayer {
                                     scaleX = if (layoutDirection == LayoutDirection.Rtl) -1f else 1f
                                 },
@@ -485,7 +447,6 @@ fun MarketScaffold(
                         }
                     },
                     actions = actions,
-                    searchState = searchState,
                     bottomContent = { bottomContent(scrollBehavior) },
                 )
             }
@@ -494,7 +455,6 @@ fun MarketScaffold(
         val backdropModifier = if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier
         CompositionLocalProvider(
             LocalPageBackdrop provides backdrop,
-            LocalPopupMaterialBlur provides popupBlur,
         ) {
             content(innerPadding, backdropModifier, scrollBehavior)
         }
@@ -508,32 +468,25 @@ fun MarketScaffold(
 fun MainTabScaffold(
     title: String,
     actions: @Composable RowScope.() -> Unit = {},
-    searchState: TopAppBarSearchState? = null,
     settingsHomeStyle: Boolean = false,
     bottomContent: @Composable () -> Unit = {},
     content: @Composable (topPadding: Dp, backdropModifier: Modifier, scrollBehavior: ScrollBehavior) -> Unit,
 ) {
-    val scrollBehavior = COUIScrollBehavior()
+    val scrollBehavior = MiuixScrollBehavior()
     val backdrop = rememberBlurBackdrop()
-    val materialBackdrop = rememberMaterialBackdropProvider(backdrop)
-    val popupBlur = rememberPopupMaterialBlur(backdrop)
     val blurActive = backdrop != null
-    val barColor = if (blurActive) Color.Transparent else COUITheme.colorScheme.backgroundWithCard
+    val barColor = if (blurActive) Color.Transparent else MiuixTheme.colorScheme.surface
 
     Scaffold(
         topBar = {
             CompositionLocalProvider(
-                LocalMaterialBackdrop provides materialBackdrop,
                 LocalPageBackdrop provides backdrop,
-                LocalPopupMaterialBlur provides popupBlur,
             ) {
                 AdaptiveTopAppBar(
                     title = title,
                     color = barColor,
-                    backdrop = backdrop.takeIf { blurActive },
                     scrollBehavior = scrollBehavior,
                     actions = actions,
-                    searchState = searchState,
                     settingsHomeStyle = settingsHomeStyle,
                     bottomContent = bottomContent,
                 )
@@ -543,7 +496,6 @@ fun MainTabScaffold(
         val backdropModifier = if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier
         CompositionLocalProvider(
             LocalPageBackdrop provides backdrop,
-            LocalPopupMaterialBlur provides popupBlur,
         ) {
             content(innerPadding.calculateTopPadding(), backdropModifier, scrollBehavior)
         }
@@ -559,24 +511,20 @@ fun HidingMainTabScaffold(
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable (topPadding: Dp, backdropModifier: Modifier, scrollBehavior: ScrollBehavior) -> Unit,
 ) {
-    val scrollBehavior = COUIScrollBehavior()
+    val scrollBehavior = MiuixScrollBehavior()
     val density = LocalDensity.current
-    val surfaceColor = COUITheme.colorScheme.backgroundWithCard
+    val surfaceColor = MiuixTheme.colorScheme.surface
     val statusBarGradientHeight = with(density) {
         (WindowInsets.statusBars.getTop(density).toDp() * 2).coerceAtLeast(56.dp)
     }
     val backdrop = rememberBlurBackdrop()
-    val materialBackdrop = rememberMaterialBackdropProvider(backdrop)
-    val popupBlur = rememberPopupMaterialBlur(backdrop)
     val useProgressiveBlur = backdrop != null
 
     Scaffold(
         modifier = modifier,
         topBar = {
             CompositionLocalProvider(
-                LocalMaterialBackdrop provides materialBackdrop,
                 LocalPageBackdrop provides backdrop,
-                LocalPopupMaterialBlur provides popupBlur,
             ) {
                 Box {
                     TopAppBar(
@@ -615,7 +563,6 @@ fun HidingMainTabScaffold(
         val backdropModifier = if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier
         CompositionLocalProvider(
             LocalPageBackdrop provides backdrop,
-            LocalPopupMaterialBlur provides popupBlur,
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 content(innerPadding.calculateTopPadding(), backdropModifier, scrollBehavior)
@@ -646,7 +593,7 @@ fun HidingMainTabScaffold(
 
 @OptIn(ExperimentalScrollBarApi::class)
 @Composable
-fun BoxScope.CouiVerticalScrollBar(
+fun BoxScope.MiuixVerticalScrollBar(
     listState: LazyListState,
     trackPadding: PaddingValues = PaddingValues(0.dp),
     modifier: Modifier = Modifier,
@@ -660,7 +607,7 @@ fun BoxScope.CouiVerticalScrollBar(
 
 @OptIn(ExperimentalScrollBarApi::class)
 @Composable
-fun BoxScope.CouiVerticalScrollBar(
+fun BoxScope.MiuixVerticalScrollBar(
     gridState: LazyGridState,
     trackPadding: PaddingValues = PaddingValues(0.dp),
     modifier: Modifier = Modifier,
@@ -693,7 +640,7 @@ fun Modifier.deferredTopPadding(top: () -> Dp): Modifier = layout { measurable, 
     }
 }
 
-/** COUI 17 標準頁面卡片外距（`COUILayoutGrid.CardMarginHorizontal`）。 */
+/** 標準頁面卡片外距。 */
 val PageHorizontalPadding = 16.dp
 
 /** 頁面與頂/底欄間的標準垂直間隙。 */
@@ -701,7 +648,7 @@ val PageVerticalPadding = 12.dp
 
 /**
  * 全專案通用的分組標題。搭配 16.dp 頁邊距與 16.dp 卡片內邊距使用 32.dp 水平縮排
- * （對齊 COUI `PreferenceCategoryDefaults.TitleMarginStartLarge`）。
+ * （對齊 `PreferenceCategoryDefaults.TitleMarginStartLarge`）。
  */
 @Composable
 fun SectionTitle(

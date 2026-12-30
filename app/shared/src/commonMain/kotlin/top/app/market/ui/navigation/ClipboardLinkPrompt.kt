@@ -23,9 +23,9 @@ import top.app.market.resources.clipboard_link_message
 import top.app.market.resources.clipboard_link_title
 import top.app.market.resources.open
 import top.app.market.ui.util.appSourceLabel
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
-import io.github.suqi8.coui.kmp.window.WindowDialog
+import top.app.market.ui.miuix.DialogButtonBar
+import top.app.market.ui.miuix.DialogButtonBarAction
+import top.app.market.ui.miuix.WindowDialog
 
 /**
  * 窗口獲得焦點時讀取剪貼板（Android 10 起只有獲得焦點的視窗才能讀），

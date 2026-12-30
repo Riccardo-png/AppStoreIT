@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -51,7 +52,7 @@ import top.app.market.ui.component.AppAsyncImage
 import top.app.market.ui.component.AppButton
 import top.app.market.ui.component.AppIcon
 import top.app.market.ui.component.CollapsibleMarketScaffold
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.LoadingBox
 import top.app.market.ui.component.MarketEmptyState
 import top.app.market.ui.component.RelatedAppsList
@@ -67,15 +68,14 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
-import io.github.suqi8.coui.kmp.basic.ButtonDefaults
-import io.github.suqi8.coui.kmp.basic.ScrollBehavior
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.squircle.squircleBorder
-import io.github.suqi8.coui.kmp.squircle.squircleClip
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.squircle.squircleBorder
+import top.yukonga.miuix.kmp.squircle.squircleClip
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 import kotlin.time.Duration.Companion.milliseconds
 
 // 头图预载最长等待，超时照常揭示
@@ -106,7 +106,7 @@ fun TodayArticleScreen(
         ?: article?.apps?.singleOrNull()?.displayName
     val awardLabel = todayAwardLabel(awardName, title, appName)
     val collapsedTitle = awardLabel
-    val defaultAccentColor = COUITheme.colorScheme.primary
+    val defaultAccentColor = MiuixTheme.colorScheme.primary
     var accentColor by remember(article?.headerImage, defaultAccentColor) {
         mutableStateOf(defaultAccentColor)
     }
@@ -153,7 +153,7 @@ fun TodayArticleScreen(
         title = collapsedTitle,
         onBack = onBack,
         expandedContentBehindToolbar = true,
-        expandedNavigationIconTint = COUITheme.colorScheme.onPrimary,
+        expandedNavigationIconTint = MiuixTheme.colorScheme.onPrimary,
         showNavigationIcon = !isDeveloperLecture,
         applyWindowInsets = applyWindowInsets,
         expandedContent = {
@@ -203,7 +203,7 @@ fun TodayArticleScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(COUITheme.colorScheme.backgroundWithCard)
+                .background(MiuixTheme.colorScheme.surface)
                 .then(backdropModifier),
         ) {
             when {
@@ -282,11 +282,11 @@ private fun ArticleContent(
             state = lazyListState,
             modifier = Modifier
                 .fillMaxSize()
-                .background(COUITheme.colorScheme.backgroundElevated)
+                .background(MiuixTheme.colorScheme.surfaceContainerHigh)
                 .scrollEndHaptic()
                 .overScrollVertical()
                 .nestedScroll(scrollBehavior.nestedScrollConnection),
-            flingBehavior = rememberCOUIFlingBehavior(),
+            flingBehavior = ScrollableDefaults.flingBehavior(),
             contentPadding = PaddingValues(
                 start = safePadding.calculateStartPadding(layoutDirection),
                 top = safePadding.calculateTopPadding(),
@@ -312,7 +312,7 @@ private fun ArticleContent(
                 )
             }
         }
-        CouiVerticalScrollBar(
+        MiuixVerticalScrollBar(
             listState = lazyListState,
             trackPadding = PaddingValues(
                 top = safePadding.calculateTopPadding(),
@@ -339,7 +339,7 @@ private fun EditorialArticleHeader(
             .fillMaxWidth()
             .height(447.dp)
             .clipToBounds()
-            .background(COUITheme.colorScheme.cardPressed),
+            .background(MiuixTheme.colorScheme.surfaceContainerHigh),
     ) {
         AppAsyncImage(
             url = imageUrl,
@@ -375,8 +375,8 @@ private fun EditorialArticleHeader(
                 if (showTitleLabel) {
                     Text(
                         text = awardLabel,
-                        color = COUITheme.colorScheme.onPrimary.copy(alpha = 0.6f),
-                        style = COUITheme.textStyles.bodyS.copy(lineHeight = 16.sp),
+                        color = MiuixTheme.colorScheme.onPrimary.copy(alpha = 0.6f),
+                        style = MiuixTheme.textStyles.footnote1.copy(lineHeight = 16.sp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.graphicsLayer { blendMode = BlendMode.Plus },
@@ -384,8 +384,8 @@ private fun EditorialArticleHeader(
                 }
                 Text(
                     text = reason.ifBlank { title },
-                    color = COUITheme.colorScheme.onPrimary,
-                    style = COUITheme.textStyles.displayXS.copy(lineHeight = 30.sp),
+                    color = MiuixTheme.colorScheme.onPrimary,
+                    style = MiuixTheme.textStyles.title3.copy(lineHeight = 30.sp),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -417,7 +417,7 @@ private fun SingleArticleHeader(
                 .fillMaxWidth()
                 .height(447.dp)
                 .clipToBounds()
-                .background(COUITheme.colorScheme.cardPressed),
+                .background(MiuixTheme.colorScheme.surfaceContainerHigh),
         ) {
             AppAsyncImage(
                 url = imageUrl,
@@ -453,8 +453,8 @@ private fun SingleArticleHeader(
                     if (showTitleLabel) {
                         Text(
                             text = awardLabel,
-                            color = COUITheme.colorScheme.onPrimary.copy(alpha = 0.6f),
-                            style = COUITheme.textStyles.bodyS.copy(lineHeight = 16.sp),
+                            color = MiuixTheme.colorScheme.onPrimary.copy(alpha = 0.6f),
+                            style = MiuixTheme.textStyles.footnote1.copy(lineHeight = 16.sp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.graphicsLayer {
@@ -464,8 +464,8 @@ private fun SingleArticleHeader(
                     }
                     Text(
                         text = reason.ifBlank { title },
-                        color = COUITheme.colorScheme.onPrimary,
-                        style = COUITheme.textStyles.displayXS.copy(lineHeight = 30.sp),
+                        color = MiuixTheme.colorScheme.onPrimary,
+                        style = MiuixTheme.textStyles.title3.copy(lineHeight = 30.sp),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -524,21 +524,21 @@ private fun GroupArticleHeader(
         ) {
 //                Text(
 //                    text = "电子笔记应用",
-//                    color = COUITheme.colorScheme.onPrimary.copy(alpha = 0.6f),
-//                    style = COUITheme.textStyles.bodyS,
+//                    color = MiuixTheme.colorScheme.onPrimary.copy(alpha = 0.6f),
+//                    style = MiuixTheme.textStyles.footnote1,
 //                )
             Text(
                 text = title,
-                color = COUITheme.colorScheme.onPrimary,
-                style = COUITheme.textStyles.headlineM,
+                color = MiuixTheme.colorScheme.onPrimary,
+                style = MiuixTheme.textStyles.title4,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             if (summary.isNotBlank()) {
                 Text(
                     text = summary,
-                    color = COUITheme.colorScheme.onPrimary.copy(alpha = 0.6f),
-                    style = COUITheme.textStyles.bodyM,
+                    color = MiuixTheme.colorScheme.onPrimary.copy(alpha = 0.6f),
+                    style = MiuixTheme.textStyles.body2,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.graphicsLayer {
@@ -584,16 +584,16 @@ private fun SingleArticleAppBar(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = appDisplayName(app.displayName, app.source),
-                    color = COUITheme.colorScheme.onPrimary,
-                    style = COUITheme.textStyles.headlineXS.copy(lineHeight = 22.sp),
+                    color = MiuixTheme.colorScheme.onPrimary,
+                    style = MiuixTheme.textStyles.headline2.copy(lineHeight = 22.sp),
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = app.todayAppSummary(),
-                    color = COUITheme.colorScheme.onPrimary.copy(alpha = 0.4f),
-                    style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
+                    color = MiuixTheme.colorScheme.onPrimary.copy(alpha = 0.4f),
+                    style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.graphicsLayer {
@@ -607,8 +607,8 @@ private fun SingleArticleAppBar(
             ArticleInstallButton(
                 onClick = { onOpenApp(app) },
                 colors = ButtonDefaults.buttonColors(
-                    color = COUITheme.colorScheme.onPrimary.copy(alpha = 0.2f),
-                    contentColor = COUITheme.colorScheme.onPrimary,
+                    color = MiuixTheme.colorScheme.onPrimary.copy(alpha = 0.2f),
+                    contentColor = MiuixTheme.colorScheme.onPrimary,
                 ),
             )
         }
@@ -624,15 +624,15 @@ private fun ArticleBlockContent(
     when (block) {
         is ArticleBlock.Heading -> Text(
             text = block.value,
-            color = COUITheme.colorScheme.labelPrimary,
-            style = COUITheme.textStyles.displayXS.copy(lineHeight = 30.sp),
+            color = MiuixTheme.colorScheme.onBackground,
+            style = MiuixTheme.textStyles.title3.copy(lineHeight = 30.sp),
             modifier = modifier,
         )
 
         is ArticleBlock.Paragraph -> Text(
             text = block.value,
-            color = COUITheme.colorScheme.labelPrimary,
-            style = COUITheme.textStyles.bodyL.copy(lineHeight = 22.sp),
+            color = MiuixTheme.colorScheme.onBackground,
+            style = MiuixTheme.textStyles.body1.copy(lineHeight = 22.sp),
             modifier = modifier,
         )
 
@@ -678,7 +678,7 @@ private fun ArticleAppRows(
 @Composable
 private fun ArticleInstallButton(
     onClick: () -> Unit,
-    colors: io.github.suqi8.coui.kmp.basic.ButtonColors = ButtonDefaults.buttonColorsPrimary(),
+    colors: top.yukonga.miuix.kmp.basic.ButtonColors = ButtonDefaults.buttonColorsPrimary(),
 ) {
     AppButton(
         text = installActionText(),

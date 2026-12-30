@@ -1,5 +1,6 @@
 package top.app.market.ui.screen
 
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -73,7 +74,7 @@ import top.app.market.ui.component.AppActionButton
 import top.app.market.ui.component.AppButton
 import top.app.market.ui.component.AppIcon
 import top.app.market.ui.component.CardSegmentContainer
-import top.app.market.ui.component.CouiVerticalScrollBar
+import top.app.market.ui.component.MiuixVerticalScrollBar
 import top.app.market.ui.component.LoadingBox
 import top.app.market.ui.component.MainTabScaffold
 import top.app.market.ui.component.MarketEmptyState
@@ -91,16 +92,15 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import io.github.suqi8.coui.kmp.basic.ButtonDefaults
-import io.github.suqi8.coui.kmp.basic.Card
-import io.github.suqi8.coui.kmp.basic.Icon
-import io.github.suqi8.coui.kmp.basic.Text
-import io.github.suqi8.coui.kmp.icon.COUIIcons
-import io.github.suqi8.coui.kmp.icon.extended.Back
-import io.github.suqi8.coui.kmp.theme.COUITheme
-import io.github.suqi8.coui.kmp.utils.overScrollVertical
-import io.github.suqi8.coui.kmp.utils.rememberCOUIFlingBehavior
-import io.github.suqi8.coui.kmp.utils.scrollEndHaptic
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.app.market.ui.miuix.Back
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 @Composable
 fun UpdatesTab(
@@ -153,7 +153,7 @@ fun UpdatesTab(
             targetState = content,
             modifier = Modifier
                 .fillMaxSize()
-                .background(COUITheme.colorScheme.backgroundWithCard)
+                .background(MiuixTheme.colorScheme.surface)
                 .then(backdropModifier),
             label = "updates",
         ) { target ->
@@ -219,7 +219,7 @@ private fun UpdatesCardList(
             modifier = modifier,
             verticalArrangement = Arrangement.spacedBy(0.dp),
             contentPadding = listPadding,
-            flingBehavior = rememberCOUIFlingBehavior(),
+            flingBehavior = ScrollableDefaults.flingBehavior(),
         ) {
             item(key = "summary") {
                 Card(
@@ -236,16 +236,16 @@ private fun UpdatesCardList(
                         Column {
                             Text(
                                 stringResource(Res.string.num_updates_pending, updates.size),
-                                color = COUITheme.colorScheme.labelPrimary,
-                                style = COUITheme.textStyles.headlineXS.copy(
+                                color = MiuixTheme.colorScheme.onBackground,
+                                style = MiuixTheme.textStyles.headline2.copy(
                                     fontWeight = FontWeight.Medium,
                                     lineHeight = 22.sp,
                                 ),
                             )
                             Text(
                                 formatSize(totalUpdateSize),
-                                color = COUITheme.colorScheme.labelSecondaryVariant,
-                                style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
+                                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                                style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
                             )
                         }
                         AppButton(
@@ -284,7 +284,7 @@ private fun UpdatesCardList(
                 }
             }
         }
-        CouiVerticalScrollBar(
+        MiuixVerticalScrollBar(
             listState = listState,
             trackPadding = scrollPadding,
         )
@@ -308,9 +308,9 @@ private fun UpdatesHeader(onBack: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = COUIIcons.Back,
+                imageVector = MiuixIcons.Back,
                 contentDescription = stringResource(Res.string.back),
-                tint = COUITheme.colorScheme.labelPrimary,
+                tint = MiuixTheme.colorScheme.onBackground,
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer {
@@ -324,8 +324,8 @@ private fun UpdatesHeader(onBack: () -> Unit) {
         ) {
             Text(
                 text = stringResource(Res.string.updates_title),
-                color = COUITheme.colorScheme.labelPrimary,
-                style = COUITheme.textStyles.displayS.copy(lineHeight = 40.sp),
+                color = MiuixTheme.colorScheme.onBackground,
+                style = MiuixTheme.textStyles.title2.copy(lineHeight = 40.sp),
             )
         }
     }
@@ -354,7 +354,7 @@ private fun UpdateItemRow(
     }
     // 「展开」除了展开日志还负责露出忽略操作，因此折叠态始终显示，不做溢出检测
     val showMore = !expanded
-    val changeLogStyle = COUITheme.textStyles.bodyM
+    val changeLogStyle = MiuixTheme.textStyles.body2
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -379,10 +379,10 @@ private fun UpdateItemRow(
                 Column(Modifier.width(195.dp)) {
                     Text(
                         text = appDisplayName(app.displayName, app.source),
-                        color = COUITheme.colorScheme.labelPrimary,
+                        color = MiuixTheme.colorScheme.onBackground,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        style = COUITheme.textStyles.headlineXS.copy(
+                        style = MiuixTheme.textStyles.headline2.copy(
                             fontWeight = FontWeight.Medium,
                             lineHeight = 22.sp,
                         ),
@@ -391,8 +391,8 @@ private fun UpdateItemRow(
                         Text(
                             text = stringResource(Res.string.version_transition_label),
                             maxLines = 1,
-                            style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
-                            color = COUITheme.colorScheme.labelSecondaryVariant,
+                            style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                         Text(
                             text = stringResource(
@@ -404,15 +404,15 @@ private fun UpdateItemRow(
                                 .padding(start = 4.dp)
                                 .basicMarquee(iterations = Int.MAX_VALUE),
                             maxLines = 1,
-                            style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
-                            color = COUITheme.colorScheme.labelSecondaryVariant,
+                            style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                     }
                     Text(
                         text = updateSizeText(app),
                         maxLines = 1,
-                        style = COUITheme.textStyles.bodyM.copy(lineHeight = 18.sp),
-                        color = COUITheme.colorScheme.labelSecondaryVariant,
+                        style = MiuixTheme.textStyles.body2.copy(lineHeight = 18.sp),
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
                 }
             }
@@ -436,13 +436,13 @@ private fun UpdateItemRow(
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = if (expanded) Int.MAX_VALUE else 1,
                     overflow = TextOverflow.Clip,
-                    color = COUITheme.colorScheme.labelSecondary,
+                    color = MiuixTheme.colorScheme.onSurfaceSecondary,
                     style = changeLogStyle,
                 )
             }
             if (showMore) {
-                val cardSurfaceColor = COUITheme.colorScheme.cardBackground.compositeOver(
-                    COUITheme.colorScheme.backgroundWithCard,
+                val cardSurfaceColor = MiuixTheme.colorScheme.surfaceContainer.compositeOver(
+                    MiuixTheme.colorScheme.surface,
                 )
                 Row(
                     modifier = Modifier
@@ -464,7 +464,7 @@ private fun UpdateItemRow(
                     Text(
                         text = stringResource(Res.string.expand_change_log),
                         modifier = Modifier.background(cardSurfaceColor),
-                        color = COUITheme.colorScheme.primary,
+                        color = MiuixTheme.colorScheme.primary,
                         style = changeLogStyle,
                     )
                 }
@@ -483,7 +483,7 @@ private fun UpdateItemRow(
                             indication = null,
                             onClick = onIgnoreOnce,
                         ),
-                        color = COUITheme.colorScheme.primary,
+                        color = MiuixTheme.colorScheme.primary,
                         style = changeLogStyle,
                     )
                     Text(
@@ -493,7 +493,7 @@ private fun UpdateItemRow(
                             indication = null,
                             onClick = onIgnorePermanent,
                         ),
-                        color = COUITheme.colorScheme.primary,
+                        color = MiuixTheme.colorScheme.primary,
                         style = changeLogStyle,
                     )
                 }
@@ -502,7 +502,7 @@ private fun UpdateItemRow(
                     modifier = Modifier.clickable(interactionSource = null, indication = null) {
                         expanded = false
                     },
-                    color = COUITheme.colorScheme.primary,
+                    color = MiuixTheme.colorScheme.primary,
                     style = changeLogStyle,
                 )
             }

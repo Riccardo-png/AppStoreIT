@@ -1,8 +1,8 @@
 ﻿package top.app.market.ui.component.effect
 
 import androidx.compose.ui.graphics.Brush
-import io.github.suqi8.coui.kmp.blur.RuntimeShader
-import io.github.suqi8.coui.kmp.blur.asBrush
+import top.yukonga.miuix.kmp.material.RuntimeShader
+import top.yukonga.miuix.kmp.material.asBrush
 import kotlin.math.cos
 import kotlin.math.sin
 
