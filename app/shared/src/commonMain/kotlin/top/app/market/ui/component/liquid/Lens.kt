@@ -28,7 +28,7 @@ fun BackdropEffectScope.lens(
         ROUNDED_RECT_REFRACTION_SHADER
     }
     val key = if (dispersionEnabled) "LiquidGlassLensDispersion" else "LiquidGlassLens"
-    val scaleFactor = downscaleFactor.coerceAtLeast(1).toFloat()
+    val scaleFactor = downscaleFactor.coerceAtLeast(1f)
 
     runtimeShaderEffect(
         key = key,
